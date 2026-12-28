@@ -1,11 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createClient, type Client } from "@libsql/client";
-import { drizzle } from "drizzle-orm/libsql";
+import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "@/db/schema";
+
+export class DatabaseNotConfiguredError extends Error {
+  constructor(
+    message = "Database cloud belum dikonfigurasi. Atur TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN pada environment variables hosting."
+  ) {
+    super(message);
+    this.name = "DatabaseNotConfiguredError";
+  }
+}
 
 const globalForDb = globalThis as unknown as {
   __piiLibsql?: Client;
+  __piiDrizzle?: LibSQLDatabase<typeof schema>;
   __piiSchemaReady?: Promise<void>;
 };
 
@@ -13,8 +23,22 @@ export function isCloudDbConfigured(): boolean {
   return Boolean(process.env.TURSO_DATABASE_URL?.trim());
 }
 
+export function isServerlessRuntime(): boolean {
+  return Boolean(
+    process.env.NETLIFY ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME ||
+      process.env.VERCEL
+  );
+}
+
+export function isDbConfiguredForRuntime(): boolean {
+  return isCloudDbConfigured() || !isServerlessRuntime();
+}
+
 export function getDbDriverLabel(): string {
-  return isCloudDbConfigured() ? "Turso / libSQL Cloud" : "SQLite Lokal (Fallback)";
+  if (isCloudDbConfigured()) return "Turso / libSQL Cloud";
+  if (isServerlessRuntime()) return "Belum Dikonfigurasi (Mode Defaults)";
+  return "SQLite Lokal (Fallback)";
 }
 
 function createLibsqlClient(): Client {
@@ -24,6 +48,10 @@ function createLibsqlClient(): Client {
       url: cloudUrl,
       authToken: process.env.TURSO_AUTH_TOKEN?.trim() || undefined,
     });
+  }
+
+  if (isServerlessRuntime()) {
+    throw new DatabaseNotConfiguredError();
   }
 
   const dataDir = path.join(process.cwd(), "data");
@@ -36,20 +64,51 @@ function createLibsqlClient(): Client {
   });
 }
 
-export const libsqlClient: Client = globalForDb.__piiLibsql ?? createLibsqlClient();
-if (!globalForDb.__piiLibsql) {
-  globalForDb.__piiLibsql = libsqlClient;
+function getLibsqlClient(): Client {
+  if (!globalForDb.__piiLibsql) {
+    globalForDb.__piiLibsql = createLibsqlClient();
+  }
+  return globalForDb.__piiLibsql;
 }
 
-export const db = drizzle(libsqlClient, { schema });
+export function getDb(): LibSQLDatabase<typeof schema> {
+  if (!globalForDb.__piiDrizzle) {
+    globalForDb.__piiDrizzle = drizzle(getLibsqlClient(), { schema });
+  }
+  return globalForDb.__piiDrizzle;
+}
+
+/**
+ * Lazy proxy so importing `db` at module top-level never touches the filesystem
+ * on serverless runtimes (Netlify/Lambda/Vercel) when TURSO_DATABASE_URL is unset.
+ */
+export const db: LibSQLDatabase<typeof schema> = new Proxy(
+  {} as LibSQLDatabase<typeof schema>,
+  {
+    get(_target, prop) {
+      const instance = getDb() as unknown as Record<PropertyKey, unknown>;
+      const value = instance[prop];
+      return typeof value === "function" ? value.bind(instance) : value;
+    },
+  }
+);
 
 export async function ensureSchema(): Promise<void> {
+  const client = getLibsqlClient();
+
   if (!globalForDb.__piiSchemaReady) {
     globalForDb.__piiSchemaReady = (async () => {
-      await libsqlClient.executeMultiple(`
-        PRAGMA busy_timeout = 5000;
-        PRAGMA journal_mode = WAL;
-        PRAGMA foreign_keys = ON;
+      const isLocalFile = !isCloudDbConfigured();
+      const pragmas = isLocalFile
+        ? `
+          PRAGMA busy_timeout = 5000;
+          PRAGMA journal_mode = WAL;
+          PRAGMA foreign_keys = ON;
+        `
+        : `PRAGMA foreign_keys = ON;`;
+
+      await client.executeMultiple(`
+        ${pragmas}
         CREATE TABLE IF NOT EXISTS users (
           id TEXT PRIMARY KEY NOT NULL,
           email TEXT NOT NULL UNIQUE,
@@ -96,7 +155,11 @@ export async function ensureSchema(): Promise<void> {
         CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
         CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at);
       `);
-    })();
+    })().catch((err) => {
+      globalForDb.__piiSchemaReady = undefined;
+      throw err;
+    });
   }
+
   await globalForDb.__piiSchemaReady;
 }

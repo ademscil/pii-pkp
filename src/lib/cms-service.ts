@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { eq, desc, sql } from "drizzle-orm";
-import { db, ensureSchema } from "@/db/client";
+import { db, ensureSchema, isDbConfiguredForRuntime } from "@/db/client";
 import { cmsSections, mediaAssets, auditLogs, users, type UserRole } from "@/db/schema";
 import { cmsDefaults } from "@/lib/cms-defaults";
 import { cmsSectionSchemas, type CmsDataMap, type CmsSectionKey } from "@/lib/cms-schema";
@@ -25,6 +25,7 @@ export async function seedCmsDefaultsIfNeeded(): Promise<void> {
 }
 
 export async function getCmsSection<K extends CmsSectionKey>(key: K): Promise<CmsDataMap[K]> {
+  if (!isDbConfiguredForRuntime()) return cmsDefaults[key];
   try {
     await seedCmsDefaultsIfNeeded();
     const rows = await db
@@ -47,6 +48,7 @@ export async function getCmsSection<K extends CmsSectionKey>(key: K): Promise<Cm
 }
 
 export async function getAllCmsSections(): Promise<CmsDataMap> {
+  if (!isDbConfiguredForRuntime()) return cmsDefaults;
   try {
     await seedCmsDefaultsIfNeeded();
     const rows = await db.select().from(cmsSections);

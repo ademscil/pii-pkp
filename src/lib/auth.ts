@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { eq, lt } from "drizzle-orm";
-import { db, ensureSchema } from "@/db/client";
+import { db, ensureSchema, isDbConfiguredForRuntime } from "@/db/client";
 import { users, sessions, type UserRole } from "@/db/schema";
 
 export const SESSION_COOKIE_NAME = "pii_cms_session";
@@ -37,6 +37,7 @@ function hashToken(token: string): string {
 }
 
 export async function ensureInitialAdmin(): Promise<void> {
+  if (!isDbConfiguredForRuntime()) return;
   await ensureSchema();
   const existing = await db.select({ id: users.id }).from(users).limit(1);
   if (existing.length > 0) return;
@@ -110,7 +111,12 @@ export async function clearSessionCookie(): Promise<void> {
 }
 
 export async function getCurrentUser(): Promise<AuthUser | null> {
-  await ensureInitialAdmin();
+  if (!isDbConfiguredForRuntime()) return null;
+  try {
+    await ensureInitialAdmin();
+  } catch {
+    return null;
+  }
   const cookieStore = cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;

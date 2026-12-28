@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { isServerlessRuntime } from "@/db/client";
 
 const ALLOWED_MIME_TO_EXT: Record<string, string> = {
   "image/png": "png",
@@ -88,6 +89,12 @@ export async function storeUploadedFile(
       sizeBytes: buffer.byteLength,
       storageDriver: "s3",
     };
+  }
+
+  if (isServerlessRuntime()) {
+    throw new Error(
+      "Penyimpanan file cloud belum dikonfigurasi. Atur S3_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY, dan S3_PUBLIC_BASE_URL di environment variables Netlify."
+    );
   }
 
   const uploadsDir = path.join(process.cwd(), "public", "uploads");
