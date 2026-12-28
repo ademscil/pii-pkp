@@ -3,14 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ExternalLink,
-  Lightbulb,
-  Cpu,
-  Anchor,
-  Droplets,
-} from "lucide-react";
+import { ArrowRight, ExternalLink, Droplets, Cpu, Lightbulb, Anchor } from "lucide-react";
 
 interface StrategicInitiative {
   id: string;
@@ -31,12 +24,12 @@ interface StrategicInitiative {
 const initiatives: StrategicInitiative[] = [
   {
     id: "tata-ruang-drainase",
-    category: "Tata Ruang & Permukiman",
+    category: "Tata Ruang & Drainase",
     title: "Masterplan Drainase & Mitigasi Banjir Perkotaan",
     lead:
-      "Pengurus Cabang PII bersinergi mendukung Pemerintah Kota Pangkalpinang dalam penataan sistem drainase perkotaan terintegrasi dengan pendekatan zero run-off guna mereduksi risiko genangan air.",
+      "Pengurus Cabang PII bekerja sama dengan Pemerintah Kota Pangkalpinang dalam penataan drainase perkotaan memakai pendekatan zero run-off untuk menekan risiko genangan air.",
     focusArea: "Fokus Kerja",
-    focusDetail: "Sinergi Pemkot Pangkalpinang",
+    focusDetail: "Kerja Sama Pemkot Pangkalpinang",
     subFocus: "Bidang Tata Ruang & Kawasan",
     disciplines: ["Perencanaan Wilayah & Kota (PWK)", "Teknik Pengairan & Hidrologi", "Teknik Lingkungan"],
     recommendations: [
@@ -51,7 +44,7 @@ const initiatives: StrategicInitiative[] = [
   },
   {
     id: "konstruksi-arsitektur",
-    category: "Arsitek & Konstruksi Sipil",
+    category: "Arsitek & Sipil",
     title: "Standar Keandalan Bangunan Gedung & Keselamatan Konstruksi",
     lead:
       "Pengawalan standar teknis keselamatan konstruksi, pemenuhan persyaratan Persetujuan Bangunan Gedung (PBG), Sertifikat Laik Fungsi (SLF), dan penegakan kode etik keinsinyuran di wilayah Pangkalpinang.",
@@ -71,7 +64,7 @@ const initiatives: StrategicInitiative[] = [
   },
   {
     id: "sertifikasi-stri",
-    category: "Sertifikasi & Registrasi",
+    category: "Sertifikasi & STRI",
     title: "Percepatan Surat Tanda Registrasi Insinyur (STRI)",
     lead:
       "Fasilitasi para sarjana teknik dan praktisi keinsinyuran di Pangkalpinang dalam memproses Formulir Aplikasi Insinyur Profesional (FAIP) guna memperoleh izin praktik resmi STRI sesuai amanat UU No. 11/2014.",
@@ -80,7 +73,7 @@ const initiatives: StrategicInitiative[] = [
     subFocus: "Mandat Registrasi Hukum",
     disciplines: ["Seluruh Badan Kejuruan PII", "Praktisi Industri & Konsultan"],
     recommendations: [
-      "Asistensi pengisian SIMPOK dan portofolio keinsinyuran FAIP",
+      "Asistensi pengisian SIMPoRE dan portofolio keinsinyuran FAIP",
       "Sosialisasi kewajiban hukum STRI bagi seluruh penanggung jawab teknik",
       "Koordinasi regional Korwil Sumatera III bersama Pengurus Pusat PII",
     ],
@@ -91,7 +84,7 @@ const initiatives: StrategicInitiative[] = [
   },
   {
     id: "pkb-kerjasama",
-    category: "Pendidikan & Kerjasama",
+    category: "PKB & Kerjasama",
     title: "Pengembangan Keprofesian Berkelanjutan (PKB/SKPK)",
     lead:
       "Penyelenggaraan pelatihan, webinar, dan lokakarya terakreditasi melalui Sistem Informasi Jasa Konstruksi Terintegrasi (SIKI) guna memastikan pemenuhan nilai kredit SKK dan resertifikasi insinyur.",
@@ -101,7 +94,7 @@ const initiatives: StrategicInitiative[] = [
     disciplines: ["Pendidikan Profesi Keinsinyuran", "Kerjasama Antar Lembaga"],
     recommendations: [
       "Integrasi webinar teknis dengan perolehan kredit SKK SIKI resmi",
-      "Kemitraan strategis dengan perguruan tinggi dan dinas teknis",
+      "Kerja sama dengan perguruan tinggi dan dinas teknis",
       "Pembinaan calon insinyur muda melalui Program Profesi Insinyur (PPI)",
     ],
     docUrl: "/#agenda",
@@ -113,169 +106,148 @@ const initiatives: StrategicInitiative[] = [
 
 export function BannerHighlight() {
   const [activeId, setActiveId] = useState<string>("tata-ruang-drainase");
-  const activeInitiative = initiatives.find((i) => i.id === activeId) || initiatives[0];
-  const IconComponent = activeInitiative.icon;
+  const active = initiatives.find((i) => i.id === activeId) ?? initiatives[0];
+  const ActiveIcon = active.icon;
 
   return (
     <section
       id="inisiatif"
-      className="relative bg-slate-950 py-24 text-white overflow-hidden border-t border-b border-slate-800"
       aria-labelledby="inisiatif-heading"
+      className="relative overflow-hidden border-b border-rule-stage bg-folio-dark py-20 text-slate-50 sm:py-24"
     >
-      {/* Precision Blueprint Grid Lines */}
-      <div className="pointer-events-none absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#39A0F5_1px,transparent_1px),linear-gradient(to_bottom,#39A0F5_1px,transparent_1px)] bg-[size:40px_40px]" />
+      <div className="pointer-events-none absolute inset-0 stage-grid opacity-70" aria-hidden="true" />
 
-      <div className="relative container">
-        {/* Section Header (Clean, no kicker above heading) */}
-        <div className="flex flex-col gap-4 border-b border-slate-800 pb-10 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2
-              id="inisiatif-heading"
-              className="text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl"
-            >
-              Fokus Strategis & Program Kerja Cabang
+      <div className="relative container space-y-10" data-reveal>
+        {/* Header */}
+        <div className="grid gap-6 border-b border-slate-700/70 pb-8 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+          <div className="space-y-3">
+            <h2 id="inisiatif-heading" className="text-section font-display font-bold text-slate-50">
+              Program Kerja Cabang 2024–2027
             </h2>
-            <p className="mt-2 text-base font-semibold text-cyan-400">
-              Empat pilar keinsinyuran Pengurus Cabang PII Kota Pangkalpinang Periode 2024–2027.
+            <p className="text-base font-medium text-[#FB923C]">
+              Empat bidang kerja Pengurus Cabang PII Kota Pangkalpinang.
             </p>
           </div>
-          <p className="max-w-xl text-base leading-relaxed text-slate-300">
-            Berdasarkan amanat UU No. 11 Tahun 2014 dan SK Pengurus, PII Cabang Pangkalpinang
-            mendedikasikan kepakaran teknik untuk kemitraan pembangunan kota dan pembinaan
-            profesionalisme insinyur daerah.
+          <p className="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+            Berdasarkan UU No. 11 Tahun 2014, cabang berfokus pada kajian teknis kota, keandalan
+            bangunan, registrasi STRI, dan kegiatan PKB.
           </p>
         </div>
 
-        {/* Interactive Initiative Selector Tabs */}
-        <div className="mt-8 flex flex-wrap gap-3" role="tablist">
+        {/* Interactive Selector Bar */}
+        <div
+          role="tablist"
+          aria-label="Pilih bidang program kerja"
+          className="flex overflow-x-auto border border-slate-700 [scrollbar-width:thin]"
+        >
           {initiatives.map((item) => {
-            const isSelected = item.id === activeId;
-            const ItemIcon = item.icon;
+            const selected = item.id === activeId;
+            const Icon = item.icon;
             return (
               <button
                 key={item.id}
                 role="tab"
                 type="button"
-                aria-selected={isSelected}
+                aria-selected={selected}
                 onClick={() => setActiveId(item.id)}
-                className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-xs font-semibold tracking-wide transition-all ${
-                  isSelected
-                    ? "border-cyan-400 bg-cyan-950 text-cyan-300 shadow-sm"
-                    : "border-slate-800 bg-slate-800/40 text-slate-300 hover:border-slate-700 hover:text-white"
+                className={`relative flex min-h-[50px] flex-1 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap border-r last:border-r-0 border-slate-700 px-5 py-3 text-xs font-semibold tracking-wide transition-colors sm:text-sm ${
+                  selected
+                    ? "bg-[#F97316]/15 text-slate-50 after:absolute after:inset-x-0 after:bottom-0 after:border-b-2 after:border-[#F97316]"
+                    : "text-slate-300 hover:bg-slate-800/60 hover:text-slate-50"
                 }`}
               >
-                <ItemIcon className="h-4 w-4" />
+                <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{item.category}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Dynamic Detail Panel (Flattened layout, no nested cards) */}
-        <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-6 md:p-10 backdrop-blur-sm">
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-            {/* Left Content */}
-            <div className="space-y-6">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <IconComponent className="h-5 w-5" />
-                </span>
-                <div>
-                  <h3 className="text-2xl font-bold text-white sm:text-3xl">
-                    {activeInitiative.title}
-                  </h3>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400 mt-1">
-                    {activeInitiative.category}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-base leading-relaxed text-slate-300">
-                {activeInitiative.lead}
-              </p>
-
-              {/* Metric / Focus Callout (Clean hairline CAD border, not a nested box) */}
-              <div className="border-l-2 border-cyan-400 pl-5 py-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  {activeInitiative.focusArea}
-                </span>
-                <div className="mt-1 flex items-baseline gap-3">
-                  <span className="text-2xl font-extrabold text-cyan-400">
-                    {activeInitiative.focusDetail}
-                  </span>
-                  <span className="text-xs text-slate-300">{activeInitiative.subFocus}</span>
-                </div>
-              </div>
-
-              {/* Recommendations List */}
-              <div className="space-y-3">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Pokok Arahan Kerja Cabang:
-                </h4>
-                <ul className="space-y-2">
-                  {activeInitiative.recommendations.map((rec) => (
-                    <li key={rec} className="flex items-start gap-2.5 text-sm text-slate-200">
-                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                      <span>{rec}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Engineering Disciplines Involved */}
+        {/* Dynamic Dossier Plate */}
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center pt-2">
+          <div className="space-y-6">
+            <div className="flex items-start gap-3.5">
+              <span className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center border border-[#F97316]/50 bg-[#F97316]/15 text-[#FB923C]">
+                <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+              </span>
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Disiplin Kejuruan Terlibat:
-                </h4>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {activeInitiative.disciplines.map((disc) => (
-                    <span
-                      key={disc}
-                      className="rounded-md border border-slate-700 bg-slate-900/60 px-2.5 py-1 text-xs font-medium text-slate-200"
-                    >
-                      {disc}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Actions */}
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <Link
-                  href={activeInitiative.docUrl}
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
-                >
-                  <span>{activeInitiative.docLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="https://wa.me/6281806701775?text=Halo%20Pengurus%20PII%20Pangkalpinang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 transition hover:text-white"
-                >
-                  <span>Kontak Sekretariat Cabang</span>
-                  <ExternalLink className="h-4 w-4" />
-                </Link>
+                <h3 className="font-display text-2xl font-bold text-slate-50 sm:text-3xl">
+                  {active.title}
+                </h3>
+                <p className="mt-1 font-mono text-xs text-[#FB923C]">
+                  {active.focusArea}: {active.focusDetail} · {active.subFocus}
+                </p>
               </div>
             </div>
 
-            {/* Right Photo Preview */}
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-slate-700 bg-slate-900 shadow-xl">
-              <Image
-                src={activeInitiative.image}
-                alt={activeInitiative.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-500 hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-xs text-slate-200">
-                <span className="font-semibold text-white">PII Cabang Pangkalpinang</span> — Wilayah
-                Provinsi Kepulauan Bangka Belitung
-              </div>
+            <p className="max-w-prose text-sm leading-relaxed text-slate-300 sm:text-base">
+              {active.lead}
+            </p>
+
+            <div className="border-t border-slate-700/70 pt-5 space-y-3">
+              <h4 className="font-mono text-xs uppercase tracking-wider text-slate-400">
+                Pokok Arahan Kerja Cabang
+              </h4>
+              <ul className="space-y-2.5">
+                {active.recommendations.map((rec) => (
+                  <li key={rec} className="flex items-start gap-3 text-sm text-slate-200">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-[#F97316]" aria-hidden="true" />
+                    <span>{rec}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-2 pt-1">
+              {active.disciplines.map((disc) => (
+                <span
+                  key={disc}
+                  className="border border-slate-700 bg-slate-800/50 px-2.5 py-1 font-mono text-xs text-slate-200"
+                >
+                  {disc}
+                </span>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Link
+                href={active.docUrl}
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-folio bg-[#F97316] px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#FB923C]"
+              >
+                <span>{active.docLabel}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href="https://wa.me/6281806701775?text=Halo%20Pengurus%20PII%20Pangkalpinang"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-1.5 text-sm font-medium text-[#FB923C] underline-offset-4 hover:underline"
+              >
+                <span>Kontak Sekretariat</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
+
+          <figure className="space-y-3">
+            <div className="relative aspect-[4/3] w-full overflow-hidden border border-slate-700 bg-slate-900">
+              <Image
+                src={active.image}
+                alt={active.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover transition-transform duration-500 hover:scale-105"
+              />
+              <div
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B1120]/75 via-transparent to-transparent"
+                aria-hidden="true"
+              />
+            </div>
+            <figcaption className="flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+              <span>DOC / {active.id.toUpperCase()}</span>
+              <span>Kota Pangkalpinang · Kep. Bangka Belitung</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

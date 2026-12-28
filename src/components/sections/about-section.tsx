@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, Clock, Users } from "lucide-react";
+import { ArrowRight, Clock, Users, Search } from "lucide-react";
 import { aboutContent } from "@/data/site-content";
 
 const { history, vision, board } = aboutContent;
@@ -21,58 +21,71 @@ const epochs = [
   },
   {
     period: "Kode Etik",
-    title: "Prinsip Luhur Catur Karsa & Sapta Dharma",
+    title: "Kode Etik Catur Karsa & Sapta Dharma",
     description:
-      "Setiap anggota PII terikat pada prinsip luhur etika profesi keinsinyuran Indonesia untuk menjunjung tinggi keselamatan publik, kejujuran intelektual, dan kelestarian lingkungan hidup.",
+      "Anggota PII mematuhi kode etik keinsinyuran Indonesia terkait keselamatan publik, kejujuran teknis, dan kelestarian lingkungan.",
     milestones: [
       "Mengutamakan keselamatan, kesehatan, dan kesejahteraan masyarakat",
-      "Bekerja sesuai kompetensi dan keahlian profesional yang terverifikasi",
-      "Menjaga integritas martabat profesi dan kelestarian lingkungan",
+      "Bekerja sesuai kompetensi dan keahlian yang terverifikasi",
+      "Menjaga nama baik profesi dan kelestarian lingkungan",
     ],
   },
   {
     period: "2024–2027",
-    title: "Dedikasi Pengurus Cabang Kota Pangkalpinang",
+    title: "Kepengurusan Cabang Kota Pangkalpinang",
     description:
-      "Pengurus Cabang PII Kota Pangkalpinang masa bakti 2024–2027 dipimpin oleh Ir. Hadi Fitriyansyah, ST., M.PWK., berfokus pada kemitraan teknis pembangunan kota, mitigasi drainase, dan pelayanan anggota.",
+      "Pengurus Cabang PII Kota Pangkalpinang periode 2024–2027 dipimpin Ir. Hadi Fitriyansyah, ST., M.PWK. Kegiatannya mencakup kajian drainase kota, pendampingan STRI, dan pelayanan anggota.",
     milestones: [
-      "Kajian mitigasi drainase perkotaan dan integrasi metode zero run-off",
-      "Fasilitasi percepatan STRI bagi sarjana teknik dan praktisi daerah",
-      "Sinergi kelembagaan Korwil Sumatera III dan Pengurus Wilayah PII Babel",
+      "Kajian drainase perkotaan dan penerapan metode zero run-off",
+      "Pendampingan pengajuan STRI bagi sarjana teknik dan praktisi daerah",
+      "Koordinasi dengan Korwil Sumatera III dan PII Wilayah Babel",
     ],
   },
 ];
 
 export function AboutSection() {
   const [activeEpochIndex, setActiveEpochIndex] = useState(0);
-  const [activeBoardTab, setActiveBoardTab] = useState(0);
+  const [activeBoardTab, setActiveBoardTab] = useState(2); // Default to Pengurus Cabang
+  const [boardQuery, setBoardQuery] = useState("");
 
   const selectedEpoch = epochs[activeEpochIndex];
-  const selectedBoardSection = board.sections[activeBoardTab] || board.sections[0];
+
+  const matchingRoster = useMemo(() => {
+    const q = boardQuery.trim().toLowerCase();
+    if (!q) {
+      const sec = board.sections[activeBoardTab] ?? board.sections[0];
+      return [{ heading: sec.heading, people: sec.people }];
+    }
+    return board.sections
+      .map((sec) => ({
+        heading: sec.heading,
+        people: sec.people.filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.role.toLowerCase().includes(q) ||
+            sec.heading.toLowerCase().includes(q)
+        ),
+      }))
+      .filter((sec) => sec.people.length > 0);
+  }, [activeBoardTab, boardQuery]);
 
   return (
     <section
       id="tentang"
-      className="relative bg-white py-24 border-b border-slate-200"
       aria-labelledby="sejarah-heading"
+      className="border-b border-rule bg-canvas drafting-grid py-20 sm:py-24"
     >
-      <div className="container space-y-20">
-        {/* Section 1: History & Epoch Timeline */}
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+      <div className="container space-y-20" data-reveal>
+        {/* Part 1: History + Interactive Epoch Plate */}
+        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
-            <h2
-              id="sejarah-heading"
-              className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
-            >
-              Wadah Resmi Profesi Keinsinyuran Kota Pangkalpinang
+            <h2 id="sejarah-heading" className="text-section font-display font-bold text-ink">
+              Organisasi Profesi Insinyur Pangkalpinang
             </h2>
-            <p className="text-base font-semibold text-brand-navy">
-              Menjunjung tinggi standar kompetensi profesi, integritas kode etik, dan kemitraan pembangunan perkotaan.
-            </p>
-            <p className="text-base font-medium text-slate-700 leading-relaxed">
+            <p className="max-w-prose text-base font-medium leading-relaxed text-ink">
               {history.lead}
             </p>
-            <div className="space-y-4 text-sm leading-relaxed text-slate-600">
+            <div className="max-w-prose space-y-4 text-sm leading-relaxed text-ink-secondary sm:text-base">
               {history.paragraphs.map((p, idx) => (
                 <p key={`hist-p-${idx}`}>{p}</p>
               ))}
@@ -80,184 +93,209 @@ export function AboutSection() {
             <div className="pt-2">
               <Link
                 href="/tentang/sejarah"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-brand-blue"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-folio border border-rule-strong bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-copper hover:text-copper"
               >
-                <span>Telusuri Arsip Sejarah Lengkap</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Telusuri Arsip Sejarah</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* Interactive Epoch Timeline Widget (Clean, no nested card clutter) */}
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-brand-navy" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-slate-900">
-                  Linimasa Fase Perkembangan
-                </h3>
-              </div>
-              <span className="text-xs font-semibold text-brand-blue tabular-nums">
-                Fase {activeEpochIndex + 1} dari 3
+          <div className="border border-rule-strong bg-surface p-6 sm:p-8 survey-ticks">
+            <div className="flex items-center justify-between border-b border-rule pb-4">
+              <h3 className="flex items-center gap-2 font-display text-sm font-semibold text-ink">
+                <Clock className="h-4 w-4 text-copper" aria-hidden="true" />
+                <span>Linimasa Kelembagaan</span>
+              </h3>
+              <span className="font-mono text-xs text-copper tabular-nums">
+                {activeEpochIndex + 1} / {epochs.length}
               </span>
             </div>
 
-            {/* Epoch Selector Buttons */}
-            <div className="mt-5 grid grid-cols-3 gap-2" role="group" aria-label="Pilih era sejarah">
+            <div
+              className="mt-5 grid grid-cols-3 border border-rule"
+              role="group"
+              aria-label="Pilih periode sejarah"
+            >
               {epochs.map((ep, idx) => {
                 const isActive = idx === activeEpochIndex;
                 return (
                   <button
                     key={ep.period}
                     type="button"
+                    aria-pressed={isActive}
                     onClick={() => setActiveEpochIndex(idx)}
-                    className={`rounded-xl p-3 text-left transition-all ${
+                    className={`min-h-[44px] border-r last:border-r-0 border-rule px-2 py-2 font-mono text-xs font-semibold transition-colors ${
                       isActive
-                        ? "border border-brand-navy bg-white shadow-sm"
-                        : "border border-slate-200 bg-slate-100/60 text-slate-600 hover:bg-white"
+                        ? "bg-copper-soft text-copper border-b-2 border-b-copper"
+                        : "bg-canvas text-ink-secondary hover:text-ink"
                     }`}
                   >
-                    <span
-                      className={`block text-xs font-bold ${
-                        isActive ? "text-brand-blue" : "text-slate-700"
-                      }`}
-                    >
-                      {ep.period}
-                    </span>
+                    {ep.period}
                   </button>
                 );
               })}
             </div>
 
-            {/* Selected Epoch Details (Flattened layout with top border) */}
-            <div className="mt-6 border-t border-slate-200 pt-5 space-y-4">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-navy">
-                  {selectedEpoch.period}
-                </span>
-                <h4 className="mt-1 text-lg font-bold text-slate-900">{selectedEpoch.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {selectedEpoch.description}
-                </p>
-              </div>
-
-              <div className="border-t border-slate-200/80 pt-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
-                  Capaian Rekayasa Kunci:
-                </span>
-                <ul className="mt-2 space-y-2">
-                  {selectedEpoch.milestones.map((m) => (
-                    <li key={m} className="flex items-start gap-2.5 text-xs text-slate-700">
-                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-blue" />
-                      <span>{m}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="mt-6 space-y-4">
+              <h4 className="font-display text-xl font-bold text-ink">{selectedEpoch.title}</h4>
+              <p className="text-sm leading-relaxed text-ink-secondary">
+                {selectedEpoch.description}
+              </p>
+              <ul className="space-y-2.5 border-t border-rule pt-4">
+                {selectedEpoch.milestones.map((m) => (
+                  <li key={m} className="flex items-start gap-2.5 text-sm text-ink">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-copper" aria-hidden="true" />
+                    <span>{m}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
-        {/* Section 2: Visi-Misi & Organization Board */}
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] border-t border-slate-200 pt-16">
-          {/* Visi Misi Panel */}
-          <div className="rounded-2xl bg-brand-navy p-8 text-white shadow-md flex flex-col justify-between">
+        {/* Part 2: Visi-Misi Monolith & Searchable Board Roster */}
+        <div className="grid gap-10 border-t border-rule pt-16 lg:grid-cols-[0.88fr_1.32fr]">
+          <div className="flex flex-col justify-between bg-folio-dark p-7 text-slate-50 sm:p-8">
             <div className="space-y-6">
               <div>
-                <h3 className="text-2xl font-bold text-white">Visi & Nilai Organisasi PII</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-200">{vision.vision}</p>
+                <h3 className="font-display text-2xl font-bold text-slate-50">
+                  Visi & Nilai Organisasi
+                </h3>
+                <p className="mt-4 text-base leading-relaxed text-slate-200">
+                  &ldquo;{vision.vision}&rdquo;
+                </p>
               </div>
 
-              <div className="border-t border-slate-800 pt-4 space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
-                  Misi Strategis:
-                </span>
-                <ul className="space-y-2.5">
+              <div className="border-t border-slate-700/70 pt-5 space-y-3">
+                <h4 className="font-mono text-xs uppercase tracking-wider text-[#FB923C]">
+                  Misi Cabang
+                </h4>
+                <ol className="space-y-3">
                   {vision.missions.map((m, idx) => (
-                    <li key={m} className="flex items-start gap-2.5 text-xs text-slate-300">
-                      <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-cyan-500/20 text-xs font-bold text-cyan-400 tabular-nums">
-                        {idx + 1}
+                    <li key={m} className="flex items-start gap-3 text-sm text-slate-300">
+                      <span className="font-mono text-xs font-semibold text-[#FB923C] tabular-nums mt-0.5">
+                        0{idx + 1}
                       </span>
                       <span>{m}</span>
                     </li>
                   ))}
-                </ul>
+                </ol>
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-slate-800">
+            <div className="mt-8 border-t border-slate-700/70 pt-5">
               <Link
                 href="/tentang/visi-misi"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-white"
+                className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold text-[#FB923C] hover:underline"
               >
-                <span>Baca Rumusan Lengkap Visi-Misi</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Baca Rumusan Lengkap</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
-          {/* Interactive Organization Board Explorer */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8 shadow-sm">
-            <div className="border-b border-slate-200 pb-4">
-              <div className="flex items-center gap-2 text-brand-navy">
-                <Users className="h-4 w-4" />
-                <span className="text-xs font-bold uppercase tracking-wider">
-                  Struktur Kepengurusan Cabang (2024–2027)
-                </span>
+          <div className="border border-rule bg-surface p-6 sm:p-8 space-y-5">
+            <div className="flex flex-col gap-4 border-b border-rule pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="space-y-1">
+                <h3 className="flex items-center gap-2 font-display text-xl font-bold text-ink">
+                  <Users className="h-5 w-5 text-copper" aria-hidden="true" />
+                  <span>Susunan Pengurus 2024–2027</span>
+                </h3>
+                <p className="font-mono text-xs text-ink-muted">
+                  SK Pengurus Pusat PII · {board.sections.length} unit struktural
+                </p>
               </div>
-              <h3 className="mt-1 text-xl font-bold text-slate-900">{board.title}</h3>
+
+              <div className="relative w-full sm:w-64">
+                <Search
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                  aria-hidden="true"
+                />
+                <input
+                  id="board-search-home"
+                  name="boardSearch"
+                  type="search"
+                  value={boardQuery}
+                  onChange={(e) => setBoardQuery(e.target.value)}
+                  aria-label="Cari nama atau bidang pengurus"
+                  placeholder="Cari nama atau jabatan..."
+                  className="min-h-[44px] w-full rounded-folio border border-rule-strong bg-canvas pl-9 pr-3 text-base text-ink placeholder:text-ink-muted focus:border-copper sm:text-sm"
+                />
+              </div>
             </div>
 
-            {/* Board Section Switcher Tabs */}
-            <div className="mt-4 flex flex-wrap gap-2 border-b border-slate-100 pb-3" role="tablist">
-              {board.sections.map((sec, idx) => {
-                const isActive = idx === activeBoardTab;
-                return (
-                  <button
-                    key={sec.heading}
-                    role="tab"
-                    type="button"
-                    aria-selected={isActive}
-                    onClick={() => setActiveBoardTab(idx)}
-                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                      isActive
-                        ? "bg-brand-navy text-white shadow-sm"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900"
-                    }`}
-                  >
-                    {sec.heading}
-                  </button>
-                );
-              })}
+            {!boardQuery.trim() && (
+              <div
+                className="flex overflow-x-auto gap-1.5 pb-2 [scrollbar-width:thin]"
+                role="tablist"
+                aria-label="Pilih bidang kepengurusan"
+              >
+                {board.sections.map((sec, idx) => {
+                  const isActive = idx === activeBoardTab;
+                  const shortName =
+                    sec.heading.length > 26 ? `${sec.heading.slice(0, 26)}…` : sec.heading;
+                  return (
+                    <button
+                      key={sec.heading}
+                      role="tab"
+                      type="button"
+                      aria-selected={isActive}
+                      title={sec.heading}
+                      onClick={() => setActiveBoardTab(idx)}
+                      className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-folio border px-3 py-1.5 text-xs font-medium transition-colors ${
+                        isActive
+                          ? "border-copper bg-copper-soft text-copper font-semibold"
+                          : "border-rule bg-canvas text-ink-secondary hover:text-ink"
+                      }`}
+                    >
+                      {shortName}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="max-h-[340px] overflow-y-auto pr-1 [scrollbar-width:thin]">
+              {matchingRoster.length === 0 ? (
+                <p className="py-8 text-center text-sm text-ink-muted">
+                  Tidak ada pengurus yang cocok dengan pencarian &ldquo;{boardQuery}&rdquo;.
+                </p>
+              ) : (
+                matchingRoster.map((sec) => (
+                  <div key={sec.heading} className="mb-5 last:mb-0">
+                    <h4 className="mb-2 font-mono text-xs font-semibold uppercase tracking-wide text-copper">
+                      {sec.heading}
+                    </h4>
+                    <ul className="divide-y divide-rule border-t border-b border-rule">
+                      {sec.people.map((person, idx) => (
+                        <li
+                          key={`${sec.heading}-${person.name}-${idx}`}
+                          className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"
+                        >
+                          <span className="font-medium text-ink">
+                            {person.name || person.role}
+                          </span>
+                          {person.role && person.name && (
+                            <span className="font-mono text-xs text-ink-muted">
+                              {person.role}
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
+              )}
             </div>
 
-            {/* Board Members List (Editorial divided roster, zero nested cards) */}
-            <div className="mt-6 divide-y divide-slate-100 border-t border-b border-slate-100">
-              {selectedBoardSection.people.map((person, idx) => (
-                <div
-                  key={`${selectedBoardSection.heading}-${person.name}-${idx}`}
-                  className="flex items-center justify-between py-3 px-1 transition hover:bg-slate-50"
-                >
-                  <span className="font-semibold text-sm text-slate-900">{person.name || person.role}</span>
-                  {person.role && person.name && (
-                    <span className="text-xs font-semibold uppercase tracking-wider text-brand-blue">
-                      {person.role}
-                    </span>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <span className="text-xs text-slate-600">
-                Masa Bakti: SK Pengurus Pusat PII 2024–2027
-              </span>
+            <div className="flex justify-end border-t border-rule pt-4">
               <Link
                 href="/tentang/struktur"
-                className="inline-flex items-center gap-1 text-xs font-bold text-brand-blue hover:text-brand-navy"
+                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-copper hover:underline"
               >
-                <span>Susunan Lengkap</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <span>Buka Direktori Struktur Lengkap</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

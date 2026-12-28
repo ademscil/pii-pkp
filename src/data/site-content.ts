@@ -65,11 +65,11 @@ export const aboutContent = {
   history: {
     title: "Tentang PII Cabang Pangkalpinang",
     lead:
-      "Persatuan Insinyur Indonesia (PII) Cabang Pangkalpinang merupakan wadah resmi organisasi profesi keinsinyuran di Ibukota Provinsi Kepulauan Bangka Belitung yang berakar dari sejarah panjang keinsinyuran nasional.",
+      "Persatuan Insinyur Indonesia (PII) Cabang Pangkalpinang adalah organisasi profesi keinsinyuran di Ibukota Provinsi Kepulauan Bangka Belitung.",
     paragraphs: [
-      "Persatuan Insinyur Indonesia (PII) didirikan secara nasional pada tanggal 23 Mei 1952 di Bandung oleh para tokoh perintis keinsinyuran Indonesia, Ir. Djuanda Kartawidjaja dan Dr. Ir. Roosseno, guna menghimpun potensi dan karya keteknikan dalam membangun kedaulatan bangsa.",
-      "Berdasarkan Undang-Undang Nomor 11 Tahun 2014 tentang Keinsinyuran dan Peraturan Pemerintah Nomor 25 Tahun 2019, PII mengemban mandat pembinaan profesi keinsinyuran, registrasi keinsinyuran melalui Surat Tanda Registrasi Insinyur (STRI), Pengembangan Keprofesian Berkelanjutan (PKB), serta penegakan kode etik Catur Karsa dan Sapta Dharma Insinyur Indonesia.",
-      "Di Kota Pangkalpinang, roda organisasi saat ini dijalankan oleh Pengurus Cabang masa bakti 2024–2027 di bawah kepemimpinan Ketua Ir. Hadi Fitriyansyah, ST., M.PWK. bersama segenap jajaran pengurus, bersinergi dengan pemerintah daerah dan akademisi dalam mengawal perencanaan infrastruktur perkotaan, mitigasi drainase, serta pembinaan kompetensi insinyur daerah.",
+      "Persatuan Insinyur Indonesia (PII) didirikan pada 23 Mei 1952 di Bandung oleh Ir. Djuanda Kartawidjaja dan Dr. Ir. Roosseno untuk menghimpun insinyur Indonesia dalam pembangunan nasional.",
+      "Berdasarkan Undang-Undang Nomor 11 Tahun 2014 tentang Keinsinyuran dan Peraturan Pemerintah Nomor 25 Tahun 2019, PII bertugas membina profesi keinsinyuran, menerbitkan Surat Tanda Registrasi Insinyur (STRI), menyelenggarakan Pengembangan Keprofesian Berkelanjutan (PKB), serta menegakkan kode etik Catur Karsa dan Sapta Dharma Insinyur Indonesia.",
+      "Di Kota Pangkalpinang, Pengurus Cabang masa bakti 2024–2027 dipimpin oleh Ketua Ir. Hadi Fitriyansyah, ST., M.PWK. Pengurus bekerja sama dengan pemerintah daerah dan perguruan tinggi dalam perencanaan infrastruktur kota, penanganan drainase, dan pembinaan kompetensi insinyur daerah.",
     ],
     timeline: [
       {
@@ -94,18 +94,18 @@ export const aboutContent = {
         period: "2024–2027",
         title: "Kepengurusan PII Pangkalpinang",
         description:
-          "Pengukuhan Pengurus Cabang PII Kota Pangkalpinang periode 2024–2027 di bawah kepemimpinan Ir. Hadi Fitriyansyah, ST., M.PWK., mengawal sinergi keteknikan dan tata ruang kota.",
+          "Pengukuhan Pengurus Cabang PII Kota Pangkalpinang periode 2024–2027 di bawah kepemimpinan Ir. Hadi Fitriyansyah, ST., M.PWK. untuk kegiatan keteknikan dan tata ruang kota.",
       },
     ],
   },
   vision: {
     title: "Visi & Misi",
     vision:
-      "Menjadi katalis insinyur Bangka Belitung yang kompeten, berintegritas, dan memimpin transformasi industri berkelanjutan.",
+      "Membina insinyur Bangka Belitung yang kompeten, berintegritas, dan aktif dalam pembangunan industri berkelanjutan.",
     missions: [
       "Menguatkan kompetensi anggota melalui program profesi dan sertifikasi.",
-      "Menghadirkan solusi advokasi teknik untuk pemerintah dan industri.",
-      "Mendorong inovasi hijau dan digital pada seluruh proyek strategis daerah.",
+      "Menyediakan masukan dan advokasi teknik bagi pemerintah dan industri.",
+      "Mendorong praktik rekayasa ramah lingkungan dan digital pada proyek daerah.",
     ],
   },
   board: {
@@ -320,9 +320,9 @@ export const news: ArticleItem[] = [
     title:
       "Dukung Program Walikota, PII Pangkalpinang Kawal Kajian Masterplan Drainase & Zero Run-Off Perkotaan",
     excerpt:
-      "Menyikapi penataan ruang dan mitigasi genangan banjir di Pangkalpinang, Pengurus Cabang PII menyiapkan telaah teknis sistem zero run-off dan integrasi masterplan drainase perkotaan guna mendukung program kerja Pemerintah Kota.",
+      "Menyikapi penataan ruang dan penanganan genangan banjir di Pangkalpinang, Pengurus Cabang PII menyiapkan telaah teknis sistem zero run-off dan integrasi masterplan drainase perkotaan untuk mendukung program Pemerintah Kota.",
     date: "Rabu, 21 Oktober 2026",
-    category: "Kajian Strategis",
+    category: "Kajian Teknis",
     author: "Tim Advokasi Teknik PII PKP",
     image:
       "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
@@ -346,7 +346,7 @@ export const news: ArticleItem[] = [
     title:
       "Peringatan HUT PII ke-74: 'Wujudkan Re-Industrialisasi, Insinyur Indonesia Jadi Pilar Inovasi Dunia'",
     excerpt:
-      "Menyambut momentum syukuran HUT PII ke-74 secara nasional, PII Cabang Pangkalpinang menegaskan komitmen insinyur kepulauan dalam mengawal profesionalisme, integritas kode etik, dan kemandirian teknologi daerah.",
+      "Dalam peringatan syukuran HUT PII ke-74 secara nasional, PII Cabang Pangkalpinang memfokuskan kegiatan anggota pada kepatuhan kode etik, kompetensi profesi, dan penerapan teknologi daerah.",
     date: "Jum'at, 5 Juni 2026",
     category: "Organisasi",
     author: "Humas PII Pangkalpinang",

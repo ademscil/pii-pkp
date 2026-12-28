@@ -1,38 +1,56 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Space_Grotesk, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { ScrollChoreography } from "@/components/motion/scroll-choreography";
 
-const inter = Inter({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://piipkp.or.id"),
   title: {
-    default: "PII PKP",
-    template: "%s | PII PKP",
+    default: "PII Cabang Pangkalpinang — Persatuan Insinyur Indonesia",
+    template: "%s | PII Pangkalpinang",
   },
   description:
-    "Situs resmi PII Cabang Pangkalpinang: berita, agenda, layanan keanggotaan, sertifikasi, dan advokasi insinyur di Bangka Belitung.",
+    "Portal resmi Persatuan Insinyur Indonesia (PII) Cabang Kota Pangkalpinang: panduan sertifikasi IPP/IPM/IPU, registrasi STRI, warta keteknikan, agenda PKB/SKPK, dan repositori hukum keinsinyuran.",
   keywords: [
     "PII Pangkalpinang",
     "Persatuan Insinyur Indonesia",
     "Insinyur Bangka Belitung",
     "Program Profesi Insinyur",
     "Sertifikasi Insinyur",
+    "STRI",
+    "FAIP",
     "Agenda PII",
   ],
   openGraph: {
     type: "website",
     locale: "id_ID",
     url: "https://piipkp.or.id",
-    title: "PII PKP",
+    title: "PII Cabang Pangkalpinang",
     description:
-      "Portal resmi PII Pangkalpinang dengan berita, agenda, layanan, dan jejaring insinyur Bangka Belitung.",
+      "Portal resmi PII Pangkalpinang dengan panduan sertifikasi, warta keteknikan, agenda SKPK, dan jejaring insinyur Bangka Belitung.",
     images: [
       {
         url: "/og-image.png",
@@ -45,7 +63,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@pii_pangkalpinang",
-    title: "PII PKP",
+    title: "PII Cabang Pangkalpinang",
     description:
       "Portal resmi PII Pangkalpinang dengan berita, agenda, layanan, dan jejaring insinyur Bangka Belitung.",
     images: ["/og-image.png"],
@@ -53,7 +71,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/logo-pii-black.png", type: "image/png", sizes: "196x196" }
+      { url: "/logo-pii-black.png", type: "image/png", sizes: "196x196" },
     ],
     apple: "/logo-pii-black.png",
     shortcut: "/favicon.ico",
@@ -66,16 +84,34 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id" className="scroll-smooth">
-      <body className={`${inter.variable} bg-[#f6f8fc] font-inter text-brand-midnight`}>
+    <html
+      lang="id"
+      className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var s=localStorage.getItem('color-scheme');if(s==='light'||s==='dark'){document.querySelector('meta[name=\"color-scheme\"]').content=s;}}catch(e){}",
+          }}
+        />
+      </head>
+      <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-brand-blue focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-folio focus:bg-copper-fill focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-copper-on-fill"
         >
           Lewati ke konten utama
         </a>
         <Header />
-        <main id="main-content" tabIndex={-1} className="flex min-h-screen flex-col pt-[var(--header-height)] outline-none">
+        <ScrollChoreography />
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex flex-1 flex-col pt-[var(--header-height)] outline-none"
+        >
           {children}
         </main>
         <Footer />
@@ -83,5 +119,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

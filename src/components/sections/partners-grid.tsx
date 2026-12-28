@@ -2,125 +2,133 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { Filter } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { partners } from "@/data/site-content";
 
-const categories = ["Semua", "BUMN & Industri", "Pemerintah & BUMD", "Perguruan Tinggi", "Asosiasi Rekanan"];
+const categories = ["Semua", "BUMN & Industri", "Perguruan Tinggi", "Asosiasi & Rekanan"];
 
 const categoryMap: Record<string, string> = {
   "PT Timah Tbk": "BUMN & Industri",
   "PT Pindad": "BUMN & Industri",
-  "PT Pelindo (Persero)": "BUMN & Industri",
-  "PT Tripatra": "BUMN & Industri",
+  Pelindo: "BUMN & Industri",
+  Tripatra: "BUMN & Industri",
   "Cirebon Power": "BUMN & Industri",
   "PT DQC": "BUMN & Industri",
-  "PT Green Corridor": "BUMN & Industri",
-  "PT Nginovasi": "BUMN & Industri",
+  "Green Corridor Group": "BUMN & Industri",
+  Nginovasi: "BUMN & Industri",
   "PT Jaya Konstruksi": "BUMN & Industri",
   "Universitas Bangka Belitung": "Perguruan Tinggi",
-  "Politeknik Manufaktur Negeri Bangka Belitung": "Perguruan Tinggi",
-  "KTA PII": "Asosiasi Rekanan",
+  "Polman Babel": "Perguruan Tinggi",
+  "Karya Teknologi Abadi": "Asosiasi & Rekanan",
+};
+
+const shortCategoryMap: Record<string, string> = {
+  "BUMN & Industri": "Industri",
+  "Perguruan Tinggi": "Akademisi",
+  "Asosiasi & Rekanan": "Rekanan",
+};
+
+const logoDimensions: Record<string, { w: number; h: number }> = {
+  "PT Pindad": { w: 112, h: 83 },
+  "Karya Teknologi Abadi": { w: 225, h: 221 },
+  "Universitas Bangka Belitung": { w: 176, h: 200 },
+  Tripatra: { w: 293, h: 180 },
+  "PT Timah Tbk": { w: 434, h: 116 },
+  "PT Jaya Konstruksi": { w: 273, h: 91 },
+  Pelindo: { w: 380, h: 110 },
+  "Cirebon Power": { w: 306, h: 142 },
+  "Green Corridor Group": { w: 198, h: 208 },
+  Nginovasi: { w: 418, h: 115 },
+  "PT DQC": { w: 215, h: 215 },
+  "Polman Babel": { w: 200, h: 60 },
 };
 
 export function PartnersGrid() {
   const [selectedCat, setSelectedCat] = useState("Semua");
 
-  const filteredPartners =
+  const filtered =
     selectedCat === "Semua"
       ? partners
-      : partners.filter((p) => {
-          const cat = categoryMap[p.name] || "BUMN & Industri";
-          return cat === selectedCat;
-        });
+      : partners.filter((p) => (categoryMap[p.name] ?? "BUMN & Industri") === selectedCat);
 
   return (
     <section
       id="mitra"
-      className="bg-slate-50 py-24 border-b border-slate-200"
       aria-labelledby="mitra-heading"
+      className="border-b border-rule bg-surface py-20 sm:py-24"
     >
-      <div className="container space-y-10">
-        {/* Header (Clean, no kicker above heading) */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-slate-200 pb-8">
-          <div>
-            <h2
-              id="mitra-heading"
-              className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
-            >
+      <div className="container space-y-10" data-reveal>
+        <div className="flex flex-col gap-6 border-b border-rule pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-3">
+            <h2 id="mitra-heading" className="text-section font-display font-bold text-ink">
               Jejaring Mitra & Kolaborasi Industri
             </h2>
-            <p className="mt-2 text-base font-semibold text-brand-navy">
-              Sinergi Quadruple Helix: BUMN, Pemerintah Daerah, Kampus Teknik, dan Asosiasi Rekanan.
+            <p className="text-base font-medium text-copper">
+              BUMN, perguruan tinggi teknik, dan perusahaan konstruksi yang bermitra dengan PII.
             </p>
           </div>
-          <p className="max-w-xl text-base leading-relaxed text-slate-600">
-            Kolaborasi erat bersama badan usaha milik negara, pemerintah daerah, asosiasi industri,
-            dan perguruan tinggi teknik untuk mengawal kemajuan rekayasa Bangka Belitung.
-          </p>
-        </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter kategori mitra">
-          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-600 mr-2">
-            <Filter className="h-3.5 w-3.5" />
-            <span>Sektor:</span>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter sektor mitra">
+            {categories.map((cat) => {
+              const selected = cat === selectedCat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setSelectedCat(cat)}
+                  className={`min-h-[44px] rounded-folio border px-4 py-2 text-xs font-semibold transition-colors ${
+                    selected
+                      ? "border-copper bg-copper-fill text-copper-on-fill"
+                      : "border-rule bg-canvas text-ink-secondary hover:border-copper hover:text-ink"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
-          {categories.map((cat) => {
-            const isSelected = cat === selectedCat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCat(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
-                  isSelected
-                    ? "bg-brand-navy text-white shadow-sm"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
         </div>
 
-        {/* Grid Logos with fixed aspect ratio to prevent CLS */}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {filteredPartners.map((partner) => {
-            const isCover =
-              partner.name.includes("Konstruksi") ||
-              partner.name.includes("Pelindo") ||
-              partner.name.includes("Tripatra") ||
-              partner.name.includes("Cirebon") ||
-              partner.name.includes("Green") ||
-              partner.name.includes("Nginovasi") ||
-              partner.name.includes("DQC") ||
-              partner.name.includes("Polman");
+        {/* Seamless single-layer architectural white showcase sheet (zero nested boxes) */}
+        <div className="grid grid-cols-2 border border-slate-200 bg-white divide-slate-200 sm:grid-cols-3 lg:grid-cols-4">
+          {filtered.map((partner) => {
+            const fullCat = categoryMap[partner.name] ?? "BUMN & Industri";
+            const shortCat = shortCategoryMap[fullCat] ?? "Mitra";
+            const dims = logoDimensions[partner.name] ?? { w: 240, h: 120 };
 
             return (
-              <Link
+              <a
                 key={partner.name}
                 href={partner.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative flex h-36 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-1 hover:border-brand-blue hover:shadow-md"
-                aria-label={partner.name}
+                aria-label={`${partner.name} (buka situs resmi di tab baru)`}
+                className="group relative flex min-h-[176px] flex-col justify-between border-r border-b border-slate-200 bg-white p-5 transition-colors duration-200 hover:bg-slate-50 focus-visible:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#C2410C]"
               >
-                <Image
-                  src={partner.logo}
-                  alt={partner.name}
-                  width={240}
-                  height={120}
-                  sizes="(max-width: 1024px) 160px, 220px"
-                  style={{ aspectRatio: "2 / 1" }}
-                  className={
-                    isCover
-                      ? "h-full w-full object-cover transition group-hover:scale-105"
-                      : "h-20 w-44 object-contain transition group-hover:scale-110"
-                  }
-                />
-              </Link>
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-wider text-slate-500">
+                  <span>{shortCat}</span>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#C2410C]"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div className="flex h-20 items-center justify-center py-2">
+                  <Image
+                    src={partner.logo}
+                    alt={partner.name}
+                    width={dims.w}
+                    height={dims.h}
+                    sizes="(max-width: 640px) 150px, 180px"
+                    className="max-h-14 w-auto max-w-[168px] object-contain transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+
+                <span className="truncate font-display text-xs font-semibold text-slate-800 transition-colors group-hover:text-[#C2410C] sm:text-sm">
+                  {partner.name}
+                </span>
+              </a>
             );
           })}
         </div>

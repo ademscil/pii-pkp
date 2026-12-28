@@ -1,28 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { Download, Search, Shield } from "lucide-react";
+import { Download, Search, ShieldCheck, Eye, ExternalLink } from "lucide-react";
+import {
+  DocumentPreviewModal,
+  type PreviewableDocument,
+} from "@/components/ui/document-preview-modal";
 
-interface OfficialDocument {
-  id: string;
-  title: string;
-  category: "Legalitas" | "Formulir";
-  description: string;
-  filesize: string;
-  updatedAt: string;
-  href: string;
-  isOfficialVerified: boolean;
-}
-
-const documentList: OfficialDocument[] = [
+const documentList: PreviewableDocument[] = [
   {
     id: "sk-organisasi",
     title: "Surat Keterangan Organisasi PII Cabang Pangkalpinang",
     category: "Legalitas",
     description:
       "Dokumen legalitas formal cabang mengenai pengesahan kepengurusan dan penetapan nama domain resmi piipkp.or.id.",
-    filesize: "92 KB (PDF)",
+    filesize: "92 KB · PDF",
     updatedAt: "Dokumen Resmi Cabang",
     href: "/documents/surat-keterangan-organisasi-pii-pkp.pdf",
     isOfficialVerified: true,
@@ -65,11 +57,12 @@ const documentList: OfficialDocument[] = [
 export function DocumentsSection() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedFilter, setSelectedFilter] = useState("Semua");
+  const [previewDoc, setPreviewDoc] = useState<PreviewableDocument | null>(null);
 
   const filteredDocs = documentList.filter((doc) => {
+    const q = searchQuery.toLowerCase();
     const matchesSearch =
-      doc.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      doc.description.toLowerCase().includes(searchQuery.toLowerCase());
+      doc.title.toLowerCase().includes(q) || doc.description.toLowerCase().includes(q);
     const matchesCategory = selectedFilter === "Semua" || doc.category === selectedFilter;
     return matchesSearch && matchesCategory;
   });
@@ -77,107 +70,136 @@ export function DocumentsSection() {
   return (
     <section
       id="dokumen"
-      className="bg-slate-50 py-24 border-b border-slate-200"
       aria-labelledby="dokumen-heading"
+      className="bg-canvas py-20 sm:py-24"
     >
-      <div className="container space-y-10">
-        {/* Header (Clean, no kicker above heading) */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between border-b border-slate-200 pb-8">
-          <div>
-            <h2
-              id="dokumen-heading"
-              className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl"
-            >
-              Rujukan Resmi & Berkas Publik
+      <div className="container space-y-10" data-reveal>
+        <div className="flex flex-col gap-6 border-b border-rule pb-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-3">
+            <h2 id="dokumen-heading" className="text-section font-display font-bold text-ink">
+              Arsip Regulasi & Dokumen Publik
             </h2>
-            <p className="mt-2 text-base font-semibold text-brand-navy">
-              Pusat arsip regulasi keinsinyuran, formulir FAIP, dan surat keputusan organisasi.
+            <p className="text-base font-medium text-copper">
+              Landasan hukum keinsinyuran, SK organisasi, dan panduan pengisian FAIP.
             </p>
           </div>
-          <p className="max-w-xl text-base leading-relaxed text-slate-600">
-            Akses dokumen hukum organisasi, berkas administrasi anggota, dan dokumen ringkasan kajian
-            keteknikan yang dapat diunduh bebas oleh publik dan anggota.
+          <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+            Pratinjau langsung berkas PDF resmi cabang atau buka rujukan perundang-undangan melalui
+            portal JDIH BPK dan Pengurus Pusat PII.
           </p>
         </div>
 
-        {/* Search & Filter Bar */}
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+        {/* Filter Toolbar */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+              aria-hidden="true"
+            />
             <input
               id="search-docs"
-              name="searchQuery"
-              type="text"
+              name="searchDocs"
+              type="search"
               aria-label="Cari dokumen resmi"
-              placeholder="Cari dokumen (mis. Legalitas, UU Keinsinyuran, FAIP)..."
+              placeholder="Cari dokumen (mis. Legalitas, UU, FAIP)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full rounded-lg border border-slate-200 bg-slate-50 pl-10 pr-4 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-blue focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-blue"
+              className="min-h-[44px] w-full rounded-folio border border-rule-strong bg-surface pl-10 pr-4 text-base text-ink placeholder:text-ink-muted focus:border-copper sm:text-sm"
             />
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter kategori dokumen">
-            {["Semua", "Legalitas", "Formulir"].map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedFilter(cat)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                  selectedFilter === cat
-                    ? "bg-brand-navy text-white shadow-sm"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter kategori dokumen">
+            {["Semua", "Legalitas", "Formulir"].map((cat) => {
+              const selected = selectedFilter === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setSelectedFilter(cat)}
+                  className={`min-h-[44px] rounded-folio border px-4 py-2 text-xs font-semibold transition-colors ${
+                    selected
+                      ? "border-copper bg-copper-fill text-copper-on-fill"
+                      : "border-rule bg-surface text-ink-secondary hover:border-copper hover:text-ink"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Documents Grid */}
-        <div className="grid gap-6 md:grid-cols-2">
-          {filteredDocs.map((doc) => (
-            <article
-              key={doc.id}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-slate-300 hover:shadow-md"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-slate-700">
-                    {doc.category}
-                  </span>
-                  {doc.isOfficialVerified && (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
-                      <Shield className="h-3.5 w-3.5 text-emerald-600" />
-                      <span>Legal Terverifikasi</span>
-                    </span>
-                  )}
-                </div>
-
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-brand-blue transition-colors">
-                    {doc.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{doc.description}</p>
-                </div>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-                <span className="text-xs font-semibold text-slate-600 tabular-nums">{doc.filesize}</span>
-                <Link
-                  href={doc.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-brand-navy px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-brand-blue"
+        {/* Documents Hairline Ledger */}
+        {filteredDocs.length === 0 ? (
+          <div className="border border-rule bg-surface p-10 text-center text-sm text-ink-muted">
+            Tidak ditemukan dokumen yang cocok dengan pencarian &ldquo;{searchQuery}&rdquo;.
+          </div>
+        ) : (
+          <ul className="divide-y divide-rule border-t border-b border-rule">
+            {filteredDocs.map((doc) => {
+              const isPdf = doc.href.endsWith(".pdf");
+              return (
+                <li
+                  key={doc.id}
+                  className="grid gap-5 py-6 md:grid-cols-[1fr_auto] md:items-center"
                 >
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Unduh Dokumen</span>
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
+                  <div className="space-y-2">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs">
+                      <span className="border border-rule-strong bg-surface px-2 py-0.5 font-semibold text-ink">
+                        {doc.category}
+                      </span>
+                      {doc.isOfficialVerified && (
+                        <span className="inline-flex items-center gap-1 text-status-ok font-medium">
+                          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                          Terverifikasi
+                        </span>
+                      )}
+                      <span className="text-ink-muted tabular-nums">{doc.filesize}</span>
+                    </div>
+
+                    <h3 className="font-display text-lg font-bold text-ink">{doc.title}</h3>
+                    <p className="max-w-prose text-sm leading-relaxed text-ink-secondary">
+                      {doc.description}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDoc(doc)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-folio border border-rule-strong bg-surface px-4 py-2 text-xs font-semibold text-ink transition-colors hover:border-copper hover:text-copper"
+                    >
+                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Pratinjau</span>
+                    </button>
+                    <a
+                      href={doc.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-folio bg-copper-fill px-4 py-2 text-xs font-semibold text-copper-on-fill transition-colors hover:bg-copper-hover"
+                    >
+                      {isPdf ? (
+                        <>
+                          <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Unduh PDF</span>
+                        </>
+                      ) : (
+                        <>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Buka Portal</span>
+                        </>
+                      )}
+                    </a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </div>
+
+      <DocumentPreviewModal doc={previewDoc} onClose={() => setPreviewDoc(null)} />
     </section>
   );
 }

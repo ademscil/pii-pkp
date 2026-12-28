@@ -10,48 +10,71 @@ const config: Config = {
   theme: {
     container: {
       center: true,
-      padding: "1.25rem",
+      padding: {
+        DEFAULT: "1rem",
+        sm: "1.5rem",
+        lg: "2rem",
+      },
       screens: {
-        "2xl": "1200px",
+        "2xl": "1280px",
       },
     },
     extend: {
       colors: {
-        brand: {
-          midnight: "#0F172A",
-          navy: "#032B60",
-          blue: "#0055A4",
-          sky: "#39A0F5",
-          slate: "#5F6B7C",
-          fog: "#F4F6FB",
+        canvas: "var(--surface-canvas)",
+        surface: "var(--surface-elevated)",
+        sunken: "var(--surface-sunken)",
+        folio: {
+          dark: "var(--surface-stage)",
+          "dark-elevated": "var(--surface-stage-elevated)",
         },
-        accent: {
-          gold: "#F6C244",
-          mint: "#A9E5D9",
+        ink: {
+          DEFAULT: "var(--ink-primary)",
+          secondary: "var(--ink-secondary)",
+          muted: "var(--ink-muted)",
+          inverse: "var(--ink-inverse)",
+        },
+        rule: {
+          DEFAULT: "var(--border-hairline)",
+          strong: "var(--border-strong)",
+          stage: "var(--border-stage)",
+        },
+        copper: {
+          DEFAULT: "var(--accent-copper)",
+          fill: "var(--accent-copper-fill)",
+          hover: "var(--accent-copper-hover)",
+          soft: "var(--accent-copper-soft)",
+          "on-fill": "var(--accent-copper-on-fill)",
+        },
+        steel: {
+          DEFAULT: "var(--accent-steel)",
+          soft: "var(--accent-steel-soft)",
+        },
+        status: {
+          ok: "var(--status-ok)",
+          "ok-soft": "var(--status-ok-soft)",
+          warn: "var(--status-warn)",
+          "warn-soft": "var(--status-warn-soft)",
+          err: "var(--status-err)",
+          "err-soft": "var(--status-err-soft)",
         },
       },
       fontFamily: {
-        inter: ["var(--font-inter)", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        sans: ["var(--font-body)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      borderRadius: {
+        plate: "4px",
+        folio: "2px",
       },
       boxShadow: {
-        card: "0 20px 45px -35px rgba(3, 43, 96, 0.45)",
-        floating: "0 24px 60px -40px rgba(0, 85, 164, 0.55)",
-      },
-      backgroundImage: {
-        "grid-light":
-          "linear-gradient(90deg, rgba(3,43,96,0.05) 1px, transparent 0), linear-gradient(180deg, rgba(3,43,96,0.05) 1px, transparent 0)",
-      },
-      keyframes: {
-        fadeInUp: {
-          "0%": { opacity: "0", transform: "translate3d(0, 20px, 0)" },
-          "100%": { opacity: "1", transform: "translate3d(0, 0, 0)" },
-        },
-      },
-      animation: {
-        "fade-in-up": "fadeInUp 0.65s ease-out both",
+        plate: "0 18px 40px -28px color-mix(in oklab, var(--ink-primary) 26%, transparent)",
+        lift: "0 24px 48px -24px color-mix(in oklab, var(--ink-primary) 34%, transparent)",
       },
     },
   },
   plugins: [],
 };
+
 export default config;

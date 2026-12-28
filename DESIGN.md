@@ -1,110 +1,44 @@
 ---
-name: PII Pangkalpinang Design System
-description: Sistem desain teknik presisi editorial untuk portal resmi Persatuan Insinyur Indonesia Cabang Pangkalpinang
+name: PII Pangkalpinang — Swiss Industrial Slate & Safety Orange
+description: Sistem desain bersumber dari database ui-ux-pro-max-skill (Construction/Architecture + Government/Public Service, style minimalism-and-swiss-style) yang menyelaraskan Slate modern dengan oranye resmi lambang Persatuan Insinyur Indonesia.
+source: "nextlevelbuilder/ui-ux-pro-max-skill (colors.csv + styles.csv)"
 colors:
-  primary: "#0055A4"
-  navy: "#0B2545"
-  cyan: "#39A0F5"
-  midnight: "#0F172A"
-  surface-bg: "#F8FAFC"
-  surface-card: "#FFFFFF"
-  border-hairline: "#E2E8F0"
-  border-dark: "#1E293B"
-  text-heading: "#0F172A"
-  text-body: "#334155"
-  text-muted: "#475569"
+  slate-900: "#0F172A"
+  slate-700: "#334155"
+  slate-600: "#475569"
+  slate-200: "#E2E8F0"
+  slate-50: "#F8FAFC"
+  dark-canvas: "#09090B"
+  dark-stage: "#0B1120"
+  accent-light: "#C2410C"
+  accent-fill-dark: "#F97316"
+  accent-text-dark: "#FB923C"
 typography:
   display:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: "clamp(2.25rem, 5vw, 3.75rem)"
-    fontWeight: 800
-    lineHeight: 1.12
-    letterSpacing: "-0.025em"
-  heading-2:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-    fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)"
+    fontFamily: "Space Grotesk, system-ui, sans-serif"
+    fontSize: "clamp(2.15rem, 4.4vw, 4.15rem)"
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "-0.02em"
+    lineHeight: 1.06
+    letterSpacing: "-0.032em"
   body:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
-rounded:
-  sm: "6px"
-  md: "12px"
-  lg: "16px"
-  full: "9999px"
-spacing:
-  section-py: "6rem"
-  container-px: "1.5rem"
-  grid-gap: "2rem"
-components:
-  button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.md}"
-    padding: "14px 24px"
-  button-primary-hover:
-    backgroundColor: "#004080"
-  badge-pill:
-    backgroundColor: "{colors.navy}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.full}"
-    padding: "6px 14px"
+  mono:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontFeatureSettings: "'tnum' on"
 ---
 
-# Design System & Direction
+# Design System — Sourced from `ui-ux-pro-max-skill`
 
-## Overview
-Sistem desain resmi Persatuan Insinyur Indonesia (PII) Cabang Pangkalpinang dibangun di atas filosofi **Technical Editorial Engineering**. Mengadopsi presisi gambar teknik (CAD blueprint), garis hairline yang tegas, kontras warna tinggi, dan interaktivitas taktil yang membebaskan antarmuka dari pola visual generik (*anti-AI slop*).
+## Color Palette Strategy
+Dipilih langsung dari kurasi **`ui-ux-pro-max-skill`** (`colors.csv`: *Construction/Architecture* + *Government/Public Service*, serta gaya `minimalism-and-swiss-style`):
+- **Light Mode:** Latar putih arsitektural bersih (`#FFFFFF` / `#F8FAFC`), tipografi Slate kontras tinggi (`#0F172A` / `#334155`), garis hairline `#E2E8F0`, dan aksen tunggal **Safety Orange** (`#C2410C` dengan teks putih ≥ 5.18:1) yang serasi langsung dengan lambang resmi `public/logo-pii-black.png`.
+- **Dark Mode:** Permukaan grafit netral (`#09090B` / `#111318`) + panggung hero midnight-slate (`#0B1120`), tanpa rona cokelat keruh, dipadu teks `#F8FAFC` / `#CBD5E1` dan aksen `#F97316` / `#FB923C`.
+- **Forced Colors Mode:** Pemetaan kata kunci sistem Windows via `@media (forced-colors: active)`.
 
-## Colors
-- **Brand Navy (`#0B2545`):** Digunakan untuk permukaan institusional, kartu visi-misi, dan navigasi utama.
-- **Brand Blue (`#0055A4`):** Warna identitas resmi PII nasional, digunakan untuk aksi primer (CTA) dan indikator status aktif.
-- **Cyan Keteknikan (`#39A0F5`):** Digunakan sebagai aksen blueprint, garis grid, dan indikator fokus pada permukaan gelap.
-- **Surface Neutrals (`#F8FAFC`, `#FFFFFF`, `#0F172A`):** Latar belakang bertekstur tenang dengan kontras minimum 4.5:1 untuk seluruh teks fungsional.
-- **Status Accents:** Emerald (`#047857`) untuk sertifikasi terverifikasi dan sanksi/larangan Rose (`#BE123C`).
-
-## Typography
-- **Primary Face:** Inter dengan font-feature `tabular-nums` untuk penyajian data numerik dan metrik rekayasa.
-- **Heading Wrap:** Menggunakan `text-wrap: balance` pada semua elemen judul (`h1` hingga `h6`) untuk mencegah pemisahan kata yang canggung.
-- **Body Wrap:** Menggunakan `text-wrap: pretty` pada elemen paragraf (`p`) untuk menghindari kata gantung (*stragglers/orphans*).
-- **Legibility Floor:** Seluruh teks fungsional dan label UI wajib berukuran minimal 12px (`text-xs` / 0.75rem). Teks di bawah 11px dilarang keras.
-
-## Layout
-- **Container Structure:** Grid modular dengan padding samping responsif (1.5rem / 24px di desktop, 1rem / 16px di ponsel).
-- **Spatial Pacing:** Jarak vertikal antar-seksi yang lapang (`py-20` hingga `py-24` / 5rem - 6rem) untuk ritme baca editorial.
-- **No Card Nesting:** Menghindari kontainer bersarang (*cards inside cards*). Hirarki dibentuk melalui pembatas garis (*hairline dividers*), kontras tipografi, dan penyusunan data tabular.
-
-## Elevation & Depth
-- **Soft Diffusion Shadows:** Menggunakan bayangan lembut bergradasi halus dengan offset realistis (`shadow-sm`, `shadow-md`, `shadow-xl`).
-- **Blueprint Gridlines:** Tekstur garis halus transparan (opacity 10%) bermotif grid 40px/48px yang membangkitkan suasana meja perancang teknik sipil dan arsitektur.
-- **Banned:** Bayangan balok tanpa blur (*zero-blur offset neobrutalist box-shadows*) dilarang karena tidak sesuai dengan identitas formal organisasi profesi.
-
-## Shapes
-- **Corner Radii:** Konsisten menggunakan lengkungan lembut terkalibrasi:
-  - Tombol dan badge: `rounded-xl` (12px) atau `rounded-full` (9999px).
-  - Kontainer dan panel utama: `rounded-2xl` (16px).
-- **Fixed Aspect Ratios:** Seluruh elemen visual (logo mitra, thumbnail foto kajian) memiliki rasio aspek eksplisit (`2:1`, `16:9`, `4:3`) untuk menjamin zero Cumulative Layout Shift (CLS = 0).
-
-## Components
-- **Interactive Pathway Selector:** Tab pemilih profil karier insinyur yang responsif dan mengarahkan pengguna ke alur pendaftaran yang relevan.
-- **Self-Assessment Simulator:** Simulasi persyaratan mandiri interaktif dengan checklist langsung dan umpan balik kelayakan berkas FAIP.
-- **Searchable Document Repository:** Input pencarian langsung dengan filter kategori dan tautan unduh instan ke berkas PDF resmi.
-- **Action Buttons:** Tombol aksi yang jelas dengan label berorientasi tindakan (*action-driven labels*) disertai ikon panah navigasi.
-
-## Do's and Don'ts
-### Do's:
-- Gunakan `text-wrap: balance` pada setiap judul bagian.
-- Gunakan label kontras tinggi (minimal rasio 4.5:1 terhadap latar belakang).
-- Gunakan `tabular-nums` untuk setiap nilai kuantitatif, tahun, durasi, dan nomor telepon.
-- Tampilkan logo resmi PII dengan rasio aspek alami 376:536 tanpa regangan visual.
-
-### Don'ts:
-- **Dilarang** menggunakan kicker/eyebrow terpisah bertuliskan teks kapital kecil di atas heading utama. Biarkan heading berbicara dengan bobotnya sendiri.
-- **Dilarang** menumpuk kartu di dalam kartu (*nested cards*). Gunakan garis pemisah atau pergeseran tata letak.
-- **Dilarang** menggunakan teks gradien warna-warni yang mengaburkan keterbacaan.
-- **Dilarang** menggunakan teks fungsional di bawah 11px.
-
+## Interactive Architecture
+- **Geodetic Triangulation Monument (Three.js)** terkalibrasi oleh jalur profesi (`PPI / RPL`, `IPP / IPM`, `IPU / STRI`) dengan tombol `Jeda 3D / Putar 3D`, DPR ≤ 2, pause saat `document.hidden`, dan fallback SVG.
+- **FAIP Benchmark Chart (Recharts)** terhubung ke tab & simulasi mandiri kelayakan IPP/IPM/IPU.
+- **Document Preview Modal (`<dialog>`)**, **Copy-to-Clipboard** (`aria-live="polite"`), **Struktur Directory** dengan pencarian & filter, serta **Swipeable Mobile Drawer (`<dialog>`)**.

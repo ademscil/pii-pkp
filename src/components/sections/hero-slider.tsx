@@ -2,225 +2,244 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ShieldCheck,
-  Award,
-  GraduationCap,
-  HardHat,
-  Briefcase,
-  FileCheck,
-} from "lucide-react";
+import dynamic from "next/dynamic";
+import { ArrowRight, GraduationCap, Briefcase, Award, FileCheck } from "lucide-react";
+import type { MonumentMode } from "@/components/three/geodetic-monument";
+
+const GeodeticMonument = dynamic(
+  () =>
+    import("@/components/three/geodetic-monument").then(
+      (mod) => mod.GeodeticMonument
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="flex aspect-square w-full max-w-[440px] mx-auto items-center justify-center rounded-full border border-dashed border-white/15"
+        aria-hidden="true"
+      >
+        <div className="h-36 w-36 rotate-45 border border-[#FB923C]/60" />
+      </div>
+    ),
+  }
+);
 
 interface Pathway {
-  id: string;
+  id: MonumentMode;
+  shortLabel: string;
   role: string;
   title: string;
   subtitle: string;
   actionText: string;
   actionHref: string;
   badge: string;
-  icon: typeof HardHat;
-  highlights: string[];
+  icon: typeof GraduationCap;
 }
 
 const pathways: Pathway[] = [
   {
     id: "graduate",
-    role: "Lulusan Baru / Calon Insinyur",
-    title: "Jalur Program Profesi Insinyur (PPI)",
+    shortLabel: "PPI / RPL",
+    role: "S.T. / S.Tr.T",
+    title: "Program Profesi Insinyur (PPI)",
     subtitle:
-      "Untuk sarjana teknik (S.T.) yang ingin mengambil gelar profesi resmi Insinyur (Ir.) melalui perkuliahan reguler atau rekognisi pembelajaran lampau (RPL).",
-    actionText: "Panduan PPI & RPL Cabang",
+      "Jalur perolehan gelar profesi resmi Insinyur (Ir.) melalui kuliah reguler atau Rekognisi Pembelajaran Lampau (RPL).",
+    actionText: "Panduan PPI & RPL",
     actionHref: "https://registrasi.pii.or.id/layanan/sertifikasi",
-    badge: "Tahap Awal",
+    badge: "24 SKS",
     icon: GraduationCap,
-    highlights: ["Gelar Profesi Insinyur (Ir.)", "Kerja sama Perguruan Tinggi", "Bimbingan Portofolio Awal"],
   },
   {
     id: "practitioner",
-    role: "Praktisi & Tenaga Ahli (>= 3 Thn)",
-    title: "Sertifikasi Insinyur Profesional (SIP)",
+    shortLabel: "IPP / IPM",
+    role: "Praktisi ≥ 3 Thn",
+    title: "Sertifikasi Insinyur Profesional",
     subtitle:
-      "Raih pengakuan jenjang Insinyur Profesional Pratama (IPP) dan Madya (IPM) melalui pengisian Formulir Aplikasi Insinyur Profesional (FAIP).",
+      "Penilaian kompetensi Insinyur Profesional Pratama (IPP) dan Madya (IPM) melalui portofolio FAIP resmi.",
     actionText: "Mulai Pengisian FAIP",
     actionHref: "https://simpore.pii.or.id/",
-    badge: "Karier Profesional",
+    badge: "FAIP 600–1200",
     icon: Briefcase,
-    highlights: ["Sertifikat IPP / IPM Berstandar", "SKPK / CPD Keinsinyuran", "Verifikasi Majelis Penilai"],
   },
   {
     id: "consultant",
-    role: "Konsultan Utama & Pimpinan Proyek",
-    title: "Insinyur Utama (IPU) & Legalitas STRI",
+    shortLabel: "IPU / STRI",
+    role: "Utama ≥ 15 Thn",
+    title: "Insinyur Utama & Legalitas STRI",
     subtitle:
-      "Pemenuhan kewajiban Surat Tanda Registrasi Insinyur (STRI) untuk penandatanganan dokumen teknis resmi negara dan otoritas keinsinyuran tertinggi.",
-    actionText: "Verifikasi Legalitas STRI",
+      "Otoritas hukum penandatanganan dokumen teknis negara melalui Surat Tanda Registrasi Insinyur (STRI).",
+    actionText: "Verifikasi STRI",
     actionHref: "https://updmember.pii.or.id/",
-    badge: "Otoritas Legal",
+    badge: "UU 11/2014",
     icon: Award,
-    highlights: ["Sertifikasi Insinyur Utama (IPU)", "Surat Tanda Registrasi (STRI)", "Penilai Majelis Cabang"],
   },
 ];
 
+const metrics = [
+  { count: 380, suffix: "+", label: "Insinyur Terdata Cabang" },
+  { count: 14, suffix: "", label: "Badan Kejuruan Aktif" },
+  { count: 100, suffix: "%", label: "Mandat UU No. 11/2014" },
+  { count: 4, suffix: "", label: "Bidang Program Kerja" },
+];
+
 export function HeroSlider() {
-  const [activePathway, setActivePathway] = useState<string>("practitioner");
-  const selectedPathway = pathways.find((p) => p.id === activePathway) || pathways[1];
-  const PathwayIcon = selectedPathway.icon;
+  const [activePathway, setActivePathway] = useState<MonumentMode>("practitioner");
+  const selected = pathways.find((p) => p.id === activePathway) ?? pathways[1];
+  const SelectedIcon = selected.icon;
 
   return (
     <section
       id="beranda"
-      className="relative bg-slate-900 text-white overflow-hidden border-b border-slate-800"
       aria-label="Beranda Utama PII Pangkalpinang"
+      className="relative w-full overflow-hidden border-b border-rule-stage bg-folio-dark text-slate-50"
     >
-      {/* Precision Blueprint Grid Lines */}
-      <div className="pointer-events-none absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#0055A4_1px,transparent_1px),linear-gradient(to_bottom,#0055A4_1px,transparent_1px)] bg-[size:48px_48px]" />
+      {/* Subtle architectural coordinate grid */}
+      <div className="pointer-events-none absolute inset-0 stage-grid opacity-80" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] rounded-full bg-[#F97316]/10 blur-[120px]"
+        aria-hidden="true"
+      />
 
-      <div className="relative container py-20 lg:py-28">
-        <div className="grid gap-12 lg:grid-cols-[1.25fr_1fr] lg:items-center">
-          {/* Main Hero Copy */}
+      <div className="relative container pt-12 pb-10 sm:pt-16 lg:pt-20 lg:pb-14">
+        <div className="grid gap-12 lg:grid-cols-[1.18fr_0.92fr] lg:items-center">
+          {/* Left: Authoritative Swiss Display Copy + Interactive Mode Switcher */}
           <div className="space-y-8">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-cyan-500/30 bg-cyan-950/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">
-              <ShieldCheck className="h-4 w-4 text-cyan-400" />
-              Persatuan Insinyur Indonesia Cabang Pangkalpinang
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-slate-700/70 pb-4 font-mono text-xs text-slate-300">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2 w-2 bg-[#F97316]" aria-hidden="true" />
+                <span>PERSATUAN INSINYUR INDONESIA</span>
+              </span>
+              <span className="hidden text-slate-600 sm:inline" aria-hidden="true">/</span>
+              <span className="tabular-nums text-slate-100">CABANG PANGKALPINANG · 2024–2027</span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.12]">
-                Mengawal Kedaulatan Rekayasa Keteknikan Bangka Belitung.
+            <div className="space-y-5">
+              <h1 className="text-display font-display font-bold text-slate-50">
+                Registrasi, Sertifikasi, dan Praktik Insinyur di Pangkalpinang.
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Organisasi profesi resmi di bawah naungan UU No. 11 Tahun 2014. Mewadahi insinyur
-                lintas disiplin, mempercepat sertifikasi kompetensi (IPP, IPM, IPU), legalitas STRI,
-                dan memimpin kajian rekayasa strategis kepulauan.
+                Cabang resmi Persatuan Insinyur Indonesia berdasarkan UU No. 11 Tahun 2014. Melayani
+                pendaftaran anggota, pendampingan sertifikasi IPP/IPM/IPU, pengurusan STRI, dan
+                kegiatan PKB di Kota Pangkalpinang.
               </p>
             </div>
 
-            {/* Quick Actions */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
+            {/* Action Cluster */}
+            <div className="flex flex-wrap items-center gap-3">
+              <a
                 href="https://updmember.pii.or.id/auth/register"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2.5 rounded-xl bg-brand-blue px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-blue-600 hover:shadow-xl"
+                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-folio bg-[#F97316] px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-[#FB923C]"
               >
                 <span>Daftar Anggota / Perpanjang KTA</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
               <Link
-                href="#layanan"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800/80 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-800 hover:text-white"
+                href="/#layanan"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-folio border border-slate-600 bg-slate-800/40 px-6 py-3 text-sm font-medium text-slate-100 transition-colors hover:border-[#FB923C] hover:text-[#FB923C]"
               >
-                <FileCheck className="h-4 w-4 text-cyan-400" />
-                <span>Simulasi Sertifikasi</span>
+                <FileCheck className="h-4 w-4 text-[#FB923C]" aria-hidden="true" />
+                <span>Simulasi FAIP</span>
               </Link>
             </div>
-          </div>
 
-          {/* Right Column: Interactive Pathway Selector */}
-          <div className="rounded-2xl border border-slate-800 bg-slate-800/60 p-6 md:p-8 backdrop-blur-md shadow-2xl">
-            <div className="border-b border-slate-700/80 pb-4">
-              <h2 className="text-xl font-bold text-white">
-                Panduan Karier & Jalur Kompetensi Insinyur
-              </h2>
-              <p className="text-xs text-slate-300 mt-1">
-                Pilih profil pengalaman Anda untuk menemukan alur sertifikasi resmi:
-              </p>
-            </div>
-
-            {/* Role Buttons */}
-            <div className="mt-5 grid grid-cols-3 gap-2" role="group" aria-label="Pilih profil pengalaman">
-              {pathways.map((item) => {
-                const isActive = item.id === activePathway;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setActivePathway(item.id)}
-                    className={`rounded-xl p-2.5 text-center transition-all ${
-                      isActive
-                        ? "border border-cyan-400 bg-cyan-950/80 text-cyan-300 font-bold shadow-md"
-                        : "border border-slate-700 bg-slate-900/40 text-slate-300 hover:text-white hover:border-slate-600 font-medium"
-                    }`}
-                  >
-                    <span className="block text-xs leading-tight font-semibold">{item.role.split(" ")[0]}</span>
-                    <span className="block text-xs text-slate-300 mt-0.5">{item.badge}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Selected Pathway Details (Flattened, no nested card border) */}
-            <div className="mt-6 space-y-4 border-t border-slate-700/60 pt-5">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
-                  <PathwayIcon className="h-5 w-5" />
-                </div>
-                <div>
-                  <h3 className="text-base font-bold text-white">{selectedPathway.title}</h3>
-                  <span className="text-xs text-cyan-400 font-medium">{selectedPathway.role}</span>
-                </div>
-              </div>
-
-              <p className="text-sm leading-relaxed text-slate-300">
-                {selectedPathway.subtitle}
-              </p>
-
-              <div className="border-t border-slate-800 pt-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                  Fokus Pembinaan Cabang:
+            {/* Interactive Pathway Calibrator (Directly Drives the 3D Monument!) */}
+            <div className="border-t border-slate-700/70 pt-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-xs uppercase tracking-wider text-slate-300">
+                  Pilih Jalur Profesi
                 </span>
-                <ul className="mt-2 space-y-1.5">
-                  {selectedPathway.highlights.map((hl) => (
-                    <li key={hl} className="flex items-center gap-2 text-xs text-slate-200">
-                      <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-                      <span>{hl}</span>
-                    </li>
-                  ))}
-                </ul>
+                <span className="font-mono text-xs text-[#FB923C] tabular-nums">
+                  {selected.badge}
+                </span>
               </div>
 
-              <div className="pt-2">
-                <Link
-                  href={selectedPathway.actionHref}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-cyan-500 px-4 py-2.5 text-xs font-bold text-slate-950 transition hover:bg-cyan-400"
+              <div
+                className="grid grid-cols-3 border border-slate-700"
+                role="group"
+                aria-label="Pilih jalur kompetensi untuk mengkalibrasi model 3D"
+              >
+                {pathways.map((item) => {
+                  const isActive = item.id === activePathway;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActivePathway(item.id)}
+                      aria-pressed={isActive}
+                      className={`min-h-[48px] border-r last:border-r-0 border-slate-700 px-3 py-2.5 text-left transition-colors ${
+                        isActive
+                          ? "bg-[#F97316]/15 text-slate-50 border-b-2 border-b-[#F97316]"
+                          : "bg-slate-900/40 text-slate-300 hover:bg-slate-800/60 hover:text-slate-50"
+                      }`}
+                    >
+                      <span className="block font-display text-xs font-semibold sm:text-sm">
+                        {item.shortLabel}
+                      </span>
+                      <span className="mt-0.5 block font-mono text-[11px] text-slate-400">
+                        {item.role}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between bg-slate-900/50 px-4 py-3.5 border border-slate-700/70">
+                <div className="flex items-start gap-3">
+                  <SelectedIcon
+                    className="mt-0.5 h-5 w-5 shrink-0 text-[#FB923C]"
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-0.5">
+                    <p className="font-display text-sm font-semibold text-slate-50">
+                      {selected.title}
+                    </p>
+                    <p className="text-xs leading-relaxed text-slate-300">
+                      {selected.subtitle}
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href={selected.actionHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-xs font-semibold text-[#FB923C] underline-offset-4 hover:underline"
                 >
-                  <span>{selectedPathway.actionText}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                  <span>{selected.actionText}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </div>
+
+          {/* Right: Interactive 3D Geodetic Survey Monument */}
+          <div className="relative">
+            <GeodeticMonument mode={activePathway} />
+          </div>
         </div>
 
-        {/* Technical Data Blueprint Bar */}
-        <div className="mt-16 grid grid-cols-2 gap-4 border-t border-slate-800 pt-8 sm:grid-cols-4">
-          <div className="border-l-2 border-cyan-500 pl-4">
-            <span className="block text-2xl font-black text-white sm:text-3xl tabular-nums">380+</span>
-            <span className="block text-xs font-medium text-slate-300 uppercase tracking-wider mt-1">
-              Insinyur Terdaftar
-            </span>
-          </div>
-          <div className="border-l-2 border-cyan-500 pl-4">
-            <span className="block text-2xl font-black text-white sm:text-3xl tabular-nums">14</span>
-            <span className="block text-xs font-medium text-slate-300 uppercase tracking-wider mt-1">
-              Badan Kejuruan Aktif
-            </span>
-          </div>
-          <div className="border-l-2 border-cyan-500 pl-4">
-            <span className="block text-2xl font-black text-white sm:text-3xl tabular-nums">100%</span>
-            <span className="block text-xs font-medium text-slate-300 uppercase tracking-wider mt-1">
-              Kepatuhan UU 11/2014
-            </span>
-          </div>
-          <div className="border-l-2 border-cyan-500 pl-4">
-            <span className="block text-2xl font-black text-white sm:text-3xl tabular-nums">4 Sektor</span>
-            <span className="block text-xs font-medium text-slate-300 uppercase tracking-wider mt-1">
-              Kajian Strategis Daerah
-            </span>
-          </div>
-        </div>
+        {/* Technical Datum Metrics Bar */}
+        <dl className="mt-12 grid grid-cols-2 border-t border-slate-700/70 pt-7 sm:grid-cols-4 gap-y-6">
+          {metrics.map((m) => (
+            <div
+              key={m.label}
+              className="border-l border-slate-700 pl-4 first:border-l-0 first:pl-0 sm:first:border-l sm:first:pl-4"
+            >
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                {m.label}
+              </dt>
+              <dd
+                data-count-to={m.count}
+                data-count-suffix={m.suffix}
+                className="mt-1 font-display text-3xl font-bold text-slate-50 tabular-nums sm:text-4xl"
+              >
+                {m.count}
+                {m.suffix}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
