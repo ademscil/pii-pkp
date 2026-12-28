@@ -5,15 +5,22 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
-import { navItems } from "@/data/site-content";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { cn } from "@/lib/utils";
+import type { CmsDataMap } from "@/lib/cms-schema";
 
-export function Header() {
+interface HeaderProps {
+  site: CmsDataMap["site"];
+  navigation: CmsDataMap["navigation"];
+}
+
+export function Header({ site, navigation }: HeaderProps) {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [mobileExpanded, setMobileExpanded] = useState<string | null>("Tentang");
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(
+    navigation.items.find((i) => i.children?.length)?.label ?? null
+  );
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const drawerRef = useRef<HTMLDialogElement | null>(null);
@@ -51,7 +58,6 @@ export function Header() {
     };
   }, []);
 
-  // Wire up native swipeable <dialog> drawer observer & backdrop fallback per modern-web-guidance
   useEffect(() => {
     const drawer = drawerRef.current;
     const scroller = scrollerRef.current;
@@ -159,19 +165,15 @@ export function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-200",
         isScrolled
-          ? "border-rule-strong bg-surface/95 backdrop-blur-md shadow-plate"
+          ? "border-rule-strong surface-frosted backdrop-blur-md shadow-plate"
           : "border-rule bg-surface"
       )}
     >
       <div className="container flex h-[var(--header-height)] items-center justify-between gap-4">
-        {/* Official Brand Mark — aspect ratio preserved strictly */}
-        <Link
-          href="/"
-          className="flex shrink-0 items-center gap-3 whitespace-nowrap group"
-        >
+        <Link href="/" className="flex shrink-0 items-center gap-3 whitespace-nowrap group">
           <Image
-            src="/logo-pii-black.png"
-            alt="Logo Persatuan Insinyur Indonesia"
+            src={site.logoUrl}
+            alt={`Logo ${site.brandFullName}`}
             width={376}
             height={536}
             priority
@@ -180,21 +182,20 @@ export function Header() {
           />
           <div className="flex flex-col leading-none">
             <span className="font-display text-sm font-bold tracking-tight text-ink sm:text-[15px]">
-              PII Pangkalpinang
+              {site.brandName}
             </span>
             <span className="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-muted hidden sm:block">
-              Cabang Kota · 2024–2027
+              {site.branchSubtitle}
             </span>
           </div>
         </Link>
 
-        {/* Single-line Desktop Navigation */}
         <nav
           className="hidden items-center gap-1 lg:flex"
           aria-label="Navigasi utama"
           ref={dropdownWrapperRef}
         >
-          {navItems.map((item) => {
+          {navigation.items.map((item) => {
             const hasChildren = Boolean(item.children?.length);
             const active = isRouteActive(item.href);
             const isOpen = activeDropdown === item.label;
@@ -286,17 +287,16 @@ export function Header() {
           })}
         </nav>
 
-        {/* Actions */}
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
 
           <a
-            href="https://updmember.pii.or.id/auth/register"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-folio bg-copper-fill px-4 py-2 text-sm font-semibold text-copper-on-fill transition-colors hover:bg-copper-hover sm:inline-flex"
+            href={navigation.headerCtaHref}
+            target={navigation.headerCtaHref.startsWith("http") ? "_blank" : undefined}
+            rel={navigation.headerCtaHref.startsWith("http") ? "noopener noreferrer" : undefined}
+            className="hidden min-h-[44px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-copper-fill px-5 py-2 text-sm font-semibold text-copper-on-fill shadow-plate transition-colors hover:bg-copper-hover sm:inline-flex"
           >
-            <span>Daftar PII</span>
+            <span>{navigation.headerCtaLabel}</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
 
@@ -314,14 +314,12 @@ export function Header() {
         </div>
       </div>
 
-      {/* Scroll-linked copper hairline reading indicator */}
       <div
         data-scroll-progress
         aria-hidden="true"
         className="pointer-events-none h-[2px] w-full origin-left scale-x-0 bg-copper-fill"
       />
 
-      {/* Native Swipeable Navigation Drawer (<dialog>) */}
       <dialog
         ref={drawerRef}
         id="mobile-nav-drawer"
@@ -333,8 +331,8 @@ export function Header() {
             <div className="flex items-center justify-between border-b border-rule px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <Image
-                  src="/logo-pii-black.png"
-                  alt="Logo PII Pangkalpinang"
+                  src={site.logoUrl}
+                  alt={`Logo ${site.brandName}`}
                   width={376}
                   height={536}
                   className="h-10 w-auto"
@@ -342,10 +340,10 @@ export function Header() {
                 />
                 <div className="leading-tight">
                   <span className="block font-display text-sm font-bold text-ink">
-                    PII Pangkalpinang
+                    {site.brandName}
                   </span>
                   <span className="block font-mono text-[11px] text-ink-muted">
-                    2024–2027
+                    {site.branchSubtitle}
                   </span>
                 </div>
               </div>
@@ -363,7 +361,7 @@ export function Header() {
 
             <div className="flex-1 overflow-y-auto px-4 py-5 pb-[max(2rem,env(safe-area-inset-bottom))]">
               <ul className="divide-y divide-rule">
-                {navItems.map((item) => {
+                {navigation.items.map((item) => {
                   const hasChildren = Boolean(item.children?.length);
                   const active = isRouteActive(item.href);
                   const isExpanded = mobileExpanded === item.label;
@@ -434,21 +432,21 @@ export function Header() {
 
               <div className="mt-6 space-y-3 border-t border-rule pt-5">
                 <a
-                  href="https://updmember.pii.or.id/auth/register"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={navigation.headerCtaHref}
+                  target={navigation.headerCtaHref.startsWith("http") ? "_blank" : undefined}
+                  rel={navigation.headerCtaHref.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-folio bg-copper-fill px-4 py-3 text-sm font-semibold text-copper-on-fill hover:bg-copper-hover"
                 >
-                  <span>Daftar Anggota PII</span>
+                  <span>{navigation.headerCtaLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="https://simpore.pii.or.id/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={navigation.mobileSecondaryHref}
+                  target={navigation.mobileSecondaryHref.startsWith("http") ? "_blank" : undefined}
+                  rel={navigation.mobileSecondaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
                   className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-folio border border-rule-strong bg-surface px-4 py-3 text-sm font-medium text-ink hover:border-copper hover:text-copper"
                 >
-                  <span>Portal SIMPoRE / FAIP</span>
+                  <span>{navigation.mobileSecondaryLabel}</span>
                 </a>
               </div>
             </div>

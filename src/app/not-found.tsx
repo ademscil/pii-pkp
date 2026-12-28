@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
+import { getCmsSection } from "@/lib/cms-service";
 
-export default function NotFound() {
+export const dynamic = "force-dynamic";
+
+export default async function NotFound() {
+  const meta = await getCmsSection("pages_meta");
+
   return (
     <section className="flex flex-1 items-center justify-center bg-canvas drafting-grid py-24">
       <div className="container max-w-xl text-center space-y-6 border border-rule-strong bg-surface p-10 survey-ticks">
@@ -9,14 +14,13 @@ export default function NotFound() {
           <Compass className="h-7 w-7" aria-hidden="true" />
         </div>
         <p className="font-mono text-sm font-semibold text-copper tabular-nums">
-          KOORDINAT 404
+          {meta.notFoundCode}
         </p>
         <h1 className="font-display text-3xl font-bold text-ink sm:text-4xl">
-          Halaman Tidak Ditemukan
+          {meta.notFoundTitle}
         </h1>
         <p className="text-sm leading-relaxed text-ink-secondary">
-          Tautan yang Anda tuju mungkin telah dipindahkan atau tidak tersedia di portal resmi PII
-          Cabang Pangkalpinang.
+          {meta.notFoundDescription}
         </p>
         <div className="pt-2">
           <Link
@@ -24,7 +28,7 @@ export default function NotFound() {
             className="inline-flex min-h-[46px] items-center gap-2 rounded-folio bg-copper-fill px-6 py-3 text-sm font-semibold text-copper-on-fill transition-colors hover:bg-copper-hover"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Kembali ke Beranda</span>
+            <span>{meta.backToHomeLabel}</span>
           </Link>
         </div>
       </div>

@@ -27,7 +27,12 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
+.env
 .env*.local
+
+# CMS local fallback database & uploads
+/data/
+/public/uploads/
 
 # vercel
 .vercel

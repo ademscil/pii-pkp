@@ -6,14 +6,18 @@ import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import gsap from "gsap";
 import { Pause, Play, Compass, RotateCcw } from "lucide-react";
+import type { CmsDataMap } from "@/lib/cms-schema";
 
 export type MonumentMode = "graduate" | "practitioner" | "consultant";
 
 interface GeodeticMonumentProps {
   mode: MonumentMode;
+  pathway: CmsDataMap["hero"]["pathways"][number];
+  characterImageUrl: string;
+  characterAlt: string;
 }
 
-const MODE_PRESETS: Record<
+const MODE_VISUALS: Record<
   MonumentMode,
   {
     tiltY: number;
@@ -24,49 +28,37 @@ const MODE_PRESETS: Record<
     emissiveIntensity: number;
     glowOpacity: number;
     charY: number;
-    elevationLabel: string;
-    azimuthLabel: string;
-    datumLabel: string;
   }
 > = {
   graduate: {
-    tiltY: -6,
+    tiltY: -5,
     haloTiltX: 0.28,
     haloTiltZ: -0.18,
     haloScale: 0.9,
     accentColor: 0x38bdf8,
     emissiveIntensity: 0.35,
-    glowOpacity: 0.2,
+    glowOpacity: 0.28,
     charY: 0,
-    elevationLabel: "TAHAP 01 · PPI / RPL",
-    azimuthLabel: "02°08'S 106°07'E",
-    datumLabel: "24 SKS PROFESI",
   },
   practitioner: {
     tiltY: 0,
     haloTiltX: 0.42,
     haloTiltZ: 0.14,
     haloScale: 1.0,
-    accentColor: 0xf97316,
+    accentColor: 0xf59e0b,
     emissiveIntensity: 0.55,
-    glowOpacity: 0.28,
+    glowOpacity: 0.34,
     charY: -4,
-    elevationLabel: "TAHAP 02 · IPP / IPM",
-    azimuthLabel: "02°08'S 106°07'E",
-    datumLabel: "FAIP 600–1200",
   },
   consultant: {
-    tiltY: 6,
+    tiltY: 5,
     haloTiltX: 0.58,
     haloTiltZ: 0.38,
     haloScale: 1.08,
-    accentColor: 0xfb923c,
-    emissiveIntensity: 0.72,
-    glowOpacity: 0.36,
+    accentColor: 0x60a5fa,
+    emissiveIntensity: 0.65,
+    glowOpacity: 0.42,
     charY: -8,
-    elevationLabel: "TAHAP 03 · IPU / STRI",
-    azimuthLabel: "02°08'S 106°07'E",
-    datumLabel: "FAIP ≥ 3000",
   },
 };
 
@@ -84,10 +76,10 @@ function createCompassDialTexture(): THREE.CanvasTexture {
 
   const c = size / 2;
   const grad = ctx.createRadialGradient(c, c, 30, c, c, c);
-  grad.addColorStop(0, "#1e293b");
-  grad.addColorStop(0.6, "#0f172a");
-  grad.addColorStop(0.92, "#111827");
-  grad.addColorStop(1, "#0b1120");
+  grad.addColorStop(0, "#1e3a8a");
+  grad.addColorStop(0.55, "#112852");
+  grad.addColorStop(0.9, "#0c1f3d");
+  grad.addColorStop(1, "#09172e");
   ctx.fillStyle = grad;
   ctx.beginPath();
   ctx.arc(c, c, c - 4, 0, Math.PI * 2);
@@ -98,7 +90,7 @@ function createCompassDialTexture(): THREE.CanvasTexture {
     ctx.beginPath();
     ctx.arc(c, c, r, 0, Math.PI * 2);
     ctx.strokeStyle =
-      idx === 3 ? "rgba(249, 115, 22, 0.6)" : "rgba(148, 163, 184, 0.24)";
+      idx === 3 ? "rgba(245, 158, 11, 0.7)" : "rgba(147, 197, 253, 0.28)";
     ctx.lineWidth = idx === 3 ? 2.5 : 1.5;
     ctx.setLineDash(idx === 1 ? [8, 10] : []);
     ctx.stroke();
@@ -117,10 +109,10 @@ function createCompassDialTexture(): THREE.CanvasTexture {
     );
     ctx.lineTo(c + Math.cos(rad) * 478, c + Math.sin(rad) * 478);
     ctx.strokeStyle = isCard
-      ? "#f97316"
+      ? "#f59e0b"
       : isMajor
-        ? "rgba(226,232,240,0.72)"
-        : "rgba(148,163,184,0.32)";
+        ? "rgba(226, 232, 240, 0.78)"
+        : "rgba(147, 197, 253, 0.35)";
     ctx.lineWidth = isCard ? 4 : isMajor ? 2.5 : 1.5;
     ctx.stroke();
   }
@@ -135,7 +127,7 @@ function createCompassDialTexture(): THREE.CanvasTexture {
     { deg: 270, text: "270° W" },
   ].forEach(({ deg, text, accent }) => {
     const rad = ((deg - 90) * Math.PI) / 180;
-    ctx.fillStyle = accent ? "#fb923c" : "rgba(203,213,225,0.78)";
+    ctx.fillStyle = accent ? "#fbbf24" : "rgba(219, 234, 254, 0.85)";
     ctx.fillText(text, c + Math.cos(rad) * 392, c + Math.sin(rad) * 392);
   });
 
@@ -145,7 +137,12 @@ function createCompassDialTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
+export function GeodeticMonument({
+  mode,
+  pathway,
+  characterImageUrl,
+  characterAlt,
+}: GeodeticMonumentProps) {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasWrapRef = useRef<HTMLDivElement | null>(null);
@@ -164,7 +161,7 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
   const [webglFailed, setWebglFailed] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
-  const preset = MODE_PRESETS[mode];
+  const visual = MODE_VISUALS[mode];
 
   useEffect(() => {
     modeRef.current = mode;
@@ -235,7 +232,7 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.18;
+      renderer.toneMappingExposure = 1.2;
 
       const w0 = Math.max(wrap.clientWidth, 260);
       const h0 = Math.max(wrap.clientHeight, 320);
@@ -250,46 +247,44 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       roomEnv = new RoomEnvironment();
       envTarget = pmrem.fromScene(roomEnv, 0.04);
       scene.environment = envTarget.texture;
-      scene.environmentIntensity = 0.72;
+      scene.environmentIntensity = 0.78;
 
       camera = new THREE.PerspectiveCamera(32, w0 / h0, 0.1, 100);
       camera.position.set(0, 1.5, 8.35);
       camera.lookAt(0, -0.05, 0);
 
-      const hemi = new THREE.HemisphereLight(0xe2e8f0, 0x0b1120, 0.9);
-      scene.add(hemi);
-      const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+      scene.add(new THREE.HemisphereLight(0xdbeafe, 0x0c1f3d, 0.95));
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.85);
       keyLight.position.set(5, 8, 7);
       scene.add(keyLight);
-      const rimOrange = new THREE.PointLight(0xf97316, 4.0, 18);
-      rimOrange.position.set(-4.2, 2.2, 3.0);
-      scene.add(rimOrange);
+      const goldRim = new THREE.PointLight(0xf59e0b, 3.8, 18);
+      goldRim.position.set(-4.2, 2.2, 3.0);
+      scene.add(goldRim);
 
-      const matDarkSteel = trackMat(
+      const matRoyalMetal = trackMat(
         new THREE.MeshStandardMaterial({
-          color: 0x1e293b,
-          metalness: 0.85,
+          color: 0x1e3a8a,
+          metalness: 0.78,
           roughness: 0.28,
         })
       );
-      const matBrushedAlu = trackMat(
+      const matBrushedSilver = trackMat(
         new THREE.MeshStandardMaterial({
-          color: 0xcbd5e1,
-          metalness: 0.88,
-          roughness: 0.22,
+          color: 0xe2e8f0,
+          metalness: 0.9,
+          roughness: 0.2,
         })
       );
       matAccent = trackMat(
         new THREE.MeshStandardMaterial({
-          color: MODE_PRESETS[modeRef.current].accentColor,
+          color: MODE_VISUALS[modeRef.current].accentColor,
           metalness: 0.68,
           roughness: 0.24,
-          emissive: MODE_PRESETS[modeRef.current].accentColor,
-          emissiveIntensity: MODE_PRESETS[modeRef.current].emissiveIntensity,
+          emissive: MODE_VISUALS[modeRef.current].accentColor,
+          emissiveIntensity: MODE_VISUALS[modeRef.current].emissiveIntensity,
         })
       );
 
-      // 1. Machined Survey Compass Plinth directly beneath engineer's boots
       plinthGroup = new THREE.Group();
       plinthGroup.position.set(0, -1.78, 0);
       scene.add(plinthGroup);
@@ -304,15 +299,13 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
         new THREE.Vector2(1.32, 0.08),
         new THREE.Vector2(0.01, 0.08),
       ];
-      const baseMesh = new THREE.Mesh(
-        trackGeo(new THREE.LatheGeometry(latheProfile, 72)),
-        matDarkSteel
+      plinthGroup.add(
+        new THREE.Mesh(trackGeo(new THREE.LatheGeometry(latheProfile, 72)), matRoyalMetal)
       );
-      plinthGroup.add(baseMesh);
 
       const collarMesh = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.55, 0.022, 14, 72)),
-        matBrushedAlu
+        trackGeo(new THREE.TorusGeometry(1.55, 0.024, 14, 72)),
+        matBrushedSilver
       );
       collarMesh.rotation.x = Math.PI / 2;
       collarMesh.position.y = 0.04;
@@ -327,46 +320,46 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       dialMesh.position.y = 0.086;
       plinthGroup.add(dialMesh);
 
-      // 2. Sweeping 3D Telemetry Halo Rings behind the character
       haloGroup = new THREE.Group();
       haloGroup.position.set(0, 0.16, -0.95);
       scene.add(haloGroup);
 
-      const mainHalo = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.92, 0.016, 12, 120)),
-        trackMat(
-          new THREE.MeshStandardMaterial({
-            color: 0x64748b,
-            metalness: 0.72,
-            roughness: 0.3,
-            transparent: true,
-            opacity: 0.52,
-          })
+      haloGroup.add(
+        new THREE.Mesh(
+          trackGeo(new THREE.TorusGeometry(1.92, 0.016, 12, 120)),
+          trackMat(
+            new THREE.MeshStandardMaterial({
+              color: 0x93c5fd,
+              metalness: 0.72,
+              roughness: 0.3,
+              transparent: true,
+              opacity: 0.45,
+            })
+          )
         )
       );
-      haloGroup.add(mainHalo);
 
-      const accentArc = new THREE.Mesh(
-        trackGeo(new THREE.TorusGeometry(1.92, 0.032, 14, 96, Math.PI * 0.62)),
-        matAccent
+      haloGroup.add(
+        new THREE.Mesh(
+          trackGeo(new THREE.TorusGeometry(1.92, 0.032, 14, 96, Math.PI * 0.62)),
+          matAccent
+        )
       );
-      haloGroup.add(accentArc);
 
       const innerArc = new THREE.Mesh(
         trackGeo(new THREE.TorusGeometry(1.52, 0.012, 10, 96, Math.PI * 1.1)),
         trackMat(
           new THREE.MeshBasicMaterial({
-            color: 0x94a3b8,
+            color: 0xbfdbfe,
             transparent: true,
-            opacity: 0.32,
+            opacity: 0.35,
           })
         )
       );
       innerArc.rotation.z = Math.PI * 0.65;
       haloGroup.add(innerArc);
 
-      // Orbiting PII rhombus diamond nodes
-      const nodeGeo = trackGeo(new THREE.OctahedronGeometry(0.08, 0));
+      const nodeGeo = trackGeo(new THREE.OctahedronGeometry(0.082, 0));
       orbitTrack = new THREE.Mesh(
         trackGeo(new THREE.TorusGeometry(1.92, 0.004, 6, 48)),
         trackMat(new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 }))
@@ -378,22 +371,21 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
         orbitTrack!.add(node);
       });
 
-      // Subtle floating coordinate depth dust particles
-      const pCount = 48;
+      const pCount = 52;
       const pPositions = new Float32Array(pCount * 3);
       for (let i = 0; i < pCount; i++) {
-        pPositions[i * 3] = (Math.sin(i * 12.9898) * 43758.5453 % 1) * 4.4 - 2.2;
-        pPositions[i * 3 + 1] = ((Math.cos(i * 78.233) * 12345.67 % 1) * 3.8) - 1.5;
+        pPositions[i * 3] = ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 4.4 - 2.2;
+        pPositions[i * 3 + 1] = ((Math.cos(i * 78.233) * 12345.67) % 1) * 3.8 - 1.5;
         pPositions[i * 3 + 2] = -0.4 - Math.abs(Math.sin(i * 3.17)) * 1.8;
       }
       const pGeo = trackGeo(new THREE.BufferGeometry());
       pGeo.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
       const pMat = trackMat(
         new THREE.PointsMaterial({
-          color: 0xfb923c,
-          size: 0.045,
+          color: 0xfbbf24,
+          size: 0.048,
           transparent: true,
-          opacity: 0.45,
+          opacity: 0.48,
           depthWrite: false,
         })
       );
@@ -401,17 +393,16 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       scene.add(particles);
 
       haloGroup.rotation.set(
-        MODE_PRESETS[modeRef.current].haloTiltX,
+        MODE_VISUALS[modeRef.current].haloTiltX,
         0,
-        MODE_PRESETS[modeRef.current].haloTiltZ
+        MODE_VISUALS[modeRef.current].haloTiltZ
       );
-      haloGroup.scale.setScalar(MODE_PRESETS[modeRef.current].haloScale);
+      haloGroup.scale.setScalar(MODE_VISUALS[modeRef.current].haloScale);
       renderer.render(scene, camera);
     }
 
-    // Apply pathway transitions smoothly with GSAP
     const applyMode = (m: MonumentMode, immediate = false) => {
-      const cfg = MODE_PRESETS[m];
+      const cfg = MODE_VISUALS[m];
       if (immediate) {
         gsap.set(charWrap, { y: cfg.charY, rotationY: cfg.tiltY });
         if (glowEl) gsap.set(glowEl, { opacity: cfg.glowOpacity });
@@ -428,49 +419,22 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
         return;
       }
 
-      gsap.to(charWrap, {
-        y: cfg.charY,
-        duration: 0.85,
-        ease: "power3.out",
-        overwrite: "auto",
-      });
+      gsap.to(charWrap, { y: cfg.charY, duration: 0.85, ease: "power3.out", overwrite: "auto" });
       if (glowEl) {
-        gsap.to(glowEl, {
-          opacity: cfg.glowOpacity,
-          duration: 0.7,
-          ease: "power2.out",
-          overwrite: "auto",
-        });
+        gsap.to(glowEl, { opacity: cfg.glowOpacity, duration: 0.7, ease: "power2.out", overwrite: "auto" });
       }
       if (haloGroup) {
-        gsap.to(haloGroup.rotation, {
-          x: cfg.haloTiltX,
-          z: cfg.haloTiltZ,
-          duration: 1.0,
-          ease: "power3.inOut",
-          overwrite: "auto",
-        });
-        gsap.to(haloGroup.scale, {
-          x: cfg.haloScale,
-          y: cfg.haloScale,
-          z: cfg.haloScale,
-          duration: 0.9,
-          ease: "expo.out",
-          overwrite: "auto",
-        });
+        gsap.to(haloGroup.rotation, { x: cfg.haloTiltX, z: cfg.haloTiltZ, duration: 1.0, ease: "power3.inOut", overwrite: "auto" });
+        gsap.to(haloGroup.scale, { x: cfg.haloScale, y: cfg.haloScale, z: cfg.haloScale, duration: 0.9, ease: "expo.out", overwrite: "auto" });
       }
       if (matAccent) {
         const c = new THREE.Color(cfg.accentColor);
         gsap.to(matAccent.color, { r: c.r, g: c.g, b: c.b, duration: 0.55 });
         gsap.to(matAccent.emissive, { r: c.r, g: c.g, b: c.b, duration: 0.55 });
-        gsap.to(matAccent, {
-          emissiveIntensity: cfg.emissiveIntensity,
-          duration: 0.55,
-        });
+        gsap.to(matAccent, { emissiveIntensity: cfg.emissiveIntensity, duration: 0.55 });
       }
     };
 
-    // Interactive pointer drag & smooth layered 3D parallax (zero React state loops!)
     let isDragging = false;
     let prevX = 0;
     let dragYaw = 0;
@@ -498,7 +462,6 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       prevX = e.clientX;
       stage.setPointerCapture?.(e.pointerId);
     };
-
     const onPointerMove = (e: PointerEvent) => {
       if (isDragging) {
         const dx = e.clientX - prevX;
@@ -512,12 +475,10 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
         }
       }
     };
-
     const onPointerUp = (e: PointerEvent) => {
       isDragging = false;
       stage.releasePointerCapture?.(e.pointerId);
     };
-
     const onPointerLeave = () => {
       hoverX = 0;
       hoverY = 0;
@@ -539,7 +500,6 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
     });
     resizeObserver.observe(wrap);
 
-    // Pause WebGL/RAF automatically when scrolled off-screen
     const supportsContentVis = "contentVisibility" in document.documentElement.style;
     const onContentVis = (ev: Event) => {
       offscreenRef.current = Boolean((ev as Event & { skipped?: boolean }).skipped);
@@ -558,26 +518,15 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       ioFallback.observe(host);
     }
 
-    // Crisp GSAP entrance (final opacity stays 1 if reduced-motion)
     const mqReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let introTl: gsap.core.Timeline | null = null;
     if (!mqReduced.matches) {
       introTl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      introTl.from(charWrap, {
-        y: 26,
-        scale: 0.94,
-        duration: 1.0,
-        clearProps: "scale",
-      });
-      if (plinthGroup) {
-        introTl.from(plinthGroup.scale, { x: 0.72, z: 0.72, duration: 0.9 }, "<");
-      }
-      if (haloGroup) {
-        introTl.from(haloGroup.scale, { x: 0.55, y: 0.55, z: 0.55, duration: 1.1 }, "-=0.8");
-      }
+      introTl.from(charWrap, { y: 26, scale: 0.94, duration: 1.0, clearProps: "scale" });
+      if (plinthGroup) introTl.from(plinthGroup.scale, { x: 0.72, z: 0.72, duration: 0.9 }, "<");
+      if (haloGroup) introTl.from(haloGroup.scale, { x: 0.55, y: 0.55, z: 0.55, duration: 1.1 }, "-=0.8");
     }
 
-    // Render loop — strictly zero React state updates!
     let rafId = 0;
     let elapsed = 0;
     let lastTime = performance.now();
@@ -596,13 +545,11 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       curHoverX += (hoverX - curHoverX) * 0.06;
       curHoverY += (hoverY - curHoverY) * 0.06;
 
-      // Subtle living 3D character tilt + gentle breathing float
-      const rotY = MODE_PRESETS[modeRef.current].tiltY + dragYaw + curHoverX * 7;
+      const rotY = MODE_VISUALS[modeRef.current].tiltY + dragYaw + curHoverX * 7;
       const rotX = -curHoverY * 3.5;
       const floatY = Math.sin(elapsed * 1.15) * 4;
-      charWrap.style.transform = `perspective(1000px) translate3d(${curHoverX * 5}px, ${MODE_PRESETS[modeRef.current].charY + floatY}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+      charWrap.style.transform = `perspective(1000px) translate3d(${curHoverX * 5}px, ${MODE_VISUALS[modeRef.current].charY + floatY}px, 0) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
 
-      // Counter-parallax WebGL halo + spinning compass plinth
       if (plinthGroup) {
         plinthGroup.rotation.y = elapsed * 0.1 + dragYaw * 0.025 + curHoverX * 0.12;
       }
@@ -662,63 +609,52 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
       }}
       className="relative flex w-full max-w-[460px] flex-col items-center justify-center mx-auto"
     >
-      {/* Interactive Hybrid Stage: WebGL Plinth/Halo + High-Craft 3D Engineer Character */}
       <div
         ref={stageRef}
-        className="relative flex h-[480px] w-full items-end justify-center overflow-visible cursor-grab active:cursor-grabbing sm:h-[520px]"
+        className="relative flex h-[470px] w-full items-end justify-center overflow-visible cursor-grab active:cursor-grabbing sm:h-[520px]"
       >
-        {/* Soft luminous ambient backlight separating midnight navy trousers from #0B1120 stage */}
         <div
           ref={glowRef}
           aria-hidden="true"
-          style={{ opacity: preset.glowOpacity }}
-          className="pointer-events-none absolute inset-x-10 top-12 bottom-16 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.22)_0%,rgba(249,115,22,0.16)_46%,transparent_72%)] blur-2xl"
+          style={{ opacity: visual.glowOpacity }}
+          className="pointer-events-none absolute inset-x-8 top-10 bottom-14 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(96,165,250,0.34)_0%,rgba(245,158,11,0.18)_48%,transparent_74%)] blur-2xl"
         />
 
-        {/* Real-time Three.js Compass Plinth & Orbiting Telemetry Halo */}
-        <div
-          ref={canvasWrapRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-        />
+        <div ref={canvasWrapRef} aria-hidden="true" className="pointer-events-none absolute inset-0" />
 
-        {/* Clean fallback disc if WebGL fails */}
         {webglFailed && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-4 h-12 w-64 rounded-full border border-slate-600/70 bg-slate-900/80 shadow-[0_0_40px_rgba(249,115,22,0.25)]"
+            className="pointer-events-none absolute bottom-4 h-12 w-64 rounded-full border border-blue-400/40 bg-blue-950/70 shadow-[0_0_40px_rgba(59,130,246,0.3)]"
           />
         )}
 
-        {/* Feature-Animation Quality Engineer Character (True transparent alpha PNG) */}
         <div
           ref={characterWrapRef}
           className="relative z-10 flex h-[90%] w-full items-end justify-center pb-5 will-change-transform pointer-events-none select-none"
         >
           <Image
-            src="/images/engineer-pangkalpinang.png"
-            alt="Karakter 3D Insinyur Sipil PII Cabang Pangkalpinang memegang blueprint jembatan rangka"
+            src={characterImageUrl}
+            alt={characterAlt}
             width={1024}
             height={1536}
             priority
-            quality={92}
-            sizes="(max-width: 640px) 420px, 520px"
-            className="h-full w-auto object-contain [filter:drop-shadow(0_16px_26px_rgba(2,6,23,0.72))_drop-shadow(0_0_24px_rgba(148,163,184,0.16))]"
+            sizes="(max-width: 640px) 400px, 480px"
+            className="h-full w-auto object-contain [filter:drop-shadow(0_18px_30px_rgba(9,23,46,0.72))_drop-shadow(0_0_24px_rgba(147,197,253,0.18))]"
           />
         </div>
       </div>
 
-      {/* Geodetic HUD Metadata Footer */}
-      <div className="mt-2 flex w-full items-center justify-between gap-2 border-t border-slate-700/70 pt-3 text-xs font-mono text-slate-300">
+      <div className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-blue-300/20 bg-white/[0.06] px-4 py-3 backdrop-blur-sm text-xs font-mono text-blue-100">
         <div className="flex flex-col gap-0.5 min-w-0">
-          <span className="inline-flex items-center gap-1.5 text-[#FB923C] font-medium">
+          <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold">
             <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate">{preset.elevationLabel}</span>
+            <span className="truncate">{pathway.elevationLabel}</span>
           </span>
-          <span className="flex flex-wrap items-center gap-x-1.5 tabular-nums text-[11px] text-slate-400">
-            <span className="whitespace-nowrap">{preset.azimuthLabel}</span>
+          <span className="flex flex-wrap items-center gap-x-1.5 tabular-nums text-[11px] text-blue-200/80">
+            <span className="whitespace-nowrap">{pathway.azimuthLabel}</span>
             <span aria-hidden="true">·</span>
-            <span className="whitespace-nowrap">{preset.datumLabel}</span>
+            <span className="whitespace-nowrap">{pathway.datumLabel}</span>
           </span>
         </div>
 
@@ -726,7 +662,7 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
           <button
             type="button"
             onClick={() => controlsRef.current?.resetView()}
-            className="inline-flex min-h-[44px] w-11 items-center justify-center rounded-folio border border-slate-600 bg-slate-800/50 text-slate-100 transition-colors hover:border-[#FB923C] hover:text-[#FB923C]"
+            className="inline-flex min-h-[44px] w-11 items-center justify-center rounded-xl border border-blue-300/25 bg-white/[0.06] text-blue-50 transition-colors hover:border-amber-300 hover:text-amber-300"
             aria-label="Reset sudut pandang 3D"
             title="Reset sudut pandang"
           >
@@ -736,7 +672,7 @@ export function GeodeticMonument({ mode }: GeodeticMonumentProps) {
             <button
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-folio border border-slate-600 bg-slate-800/50 px-3 py-2 text-xs font-medium text-slate-100 transition-colors hover:border-[#FB923C] hover:text-[#FB923C]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-blue-300/25 bg-white/[0.06] px-3 py-2 text-xs font-medium text-blue-50 transition-colors hover:border-amber-300 hover:text-amber-300"
             >
               {isPaused ? (
                 <>

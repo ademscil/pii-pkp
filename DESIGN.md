@@ -1,44 +1,40 @@
 ---
-name: PII Pangkalpinang — Swiss Industrial Slate & Safety Orange
-description: Sistem desain bersumber dari database ui-ux-pro-max-skill (Construction/Architecture + Government/Public Service, style minimalism-and-swiss-style) yang menyelaraskan Slate modern dengan oranye resmi lambang Persatuan Insinyur Indonesia.
-source: "nextlevelbuilder/ui-ux-pro-max-skill (colors.csv + styles.csv)"
+name: PII Pangkalpinang — Civic Royal Navy & Trust Gold + Full CMS
+description: Sistem desain baru bersumber dari ui-ux-pro-max-skill (colors.csv: Legal Services / Civic Authority #1E3A8A + #B45309, typography: Outfit + Work Sans + IBM Plex Mono) dengan permukaan membulat modern dan arsitektur Full CMS 100% (Turso/libSQL + S3/R2 + RBAC).
+source: "nextlevelbuilder/ui-ux-pro-max-skill"
 colors:
-  slate-900: "#0F172A"
-  slate-700: "#334155"
-  slate-600: "#475569"
-  slate-200: "#E2E8F0"
-  slate-50: "#F8FAFC"
-  dark-canvas: "#09090B"
-  dark-stage: "#0B1120"
-  accent-light: "#C2410C"
-  accent-fill-dark: "#F97316"
-  accent-text-dark: "#FB923C"
+  primary-light: "#1E3A8A"
+  primary-dark: "#60A5FA"
+  primary-fill-dark: "#2563EB"
+  warm-light: "#B45309"
+  warm-dark: "#FBBF24"
+  stage-navy: "#0C1F3D"
+  canvas-light: "#F7F9FC"
+  canvas-dark: "#0A1120"
+  surface-light: "#FFFFFF"
+  surface-dark: "#101B30"
 typography:
   display:
-    fontFamily: "Space Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(2.15rem, 4.4vw, 4.15rem)"
-    fontWeight: 700
-    lineHeight: 1.06
-    letterSpacing: "-0.032em"
+    fontFamily: "Outfit, system-ui, sans-serif"
   body:
-    fontFamily: "Plus Jakarta Sans, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.6
+    fontFamily: "Work Sans, system-ui, sans-serif"
   mono:
     fontFamily: "IBM Plex Mono, ui-monospace, monospace"
-    fontFeatureSettings: "'tnum' on"
+rounded:
+  folio: "12px"
+  plate: "20px"
+  pill: "9999px"
 ---
 
-# Design System — Sourced from `ui-ux-pro-max-skill`
+# Civic Monograph Design System & Full CMS Architecture
 
-## Color Palette Strategy
-Dipilih langsung dari kurasi **`ui-ux-pro-max-skill`** (`colors.csv`: *Construction/Architecture* + *Government/Public Service*, serta gaya `minimalism-and-swiss-style`):
-- **Light Mode:** Latar putih arsitektural bersih (`#FFFFFF` / `#F8FAFC`), tipografi Slate kontras tinggi (`#0F172A` / `#334155`), garis hairline `#E2E8F0`, dan aksen tunggal **Safety Orange** (`#C2410C` dengan teks putih ≥ 5.18:1) yang serasi langsung dengan lambang resmi `public/logo-pii-black.png`.
-- **Dark Mode:** Permukaan grafit netral (`#09090B` / `#111318`) + panggung hero midnight-slate (`#0B1120`), tanpa rona cokelat keruh, dipadu teks `#F8FAFC` / `#CBD5E1` dan aksen `#F97316` / `#FB923C`.
-- **Forced Colors Mode:** Pemetaan kata kunci sistem Windows via `@media (forced-colors: active)`.
+## Visual System (`ui-ux-pro-max-skill`)
+- **Palette:** Authority Royal Navy (`#1E3A8A`) + Trust Gold/Amber (`#B45309` / `#F59E0B`) + Luminous Pearl (`#F7F9FC` / `#FFFFFF`) — di Dark Mode menjadi Sapphire Midnight (`#0A1120` / `#101B30`) + Sky Blue (`#60A5FA`).
+- **Typography:** `Outfit` (Display), `Work Sans` (Body), `IBM Plex Mono` (`tabular-nums`).
+- **Hero Centerpiece:** Karakter `public/images/engineer-pangkalpinang.png` (`1024×1536`, alpha transparan) di atas panggung Three.js plinth kompas & halo telemetri + parallax/transisi GSAP.
 
-## Interactive Architecture
-- **Geodetic Triangulation Monument (Three.js)** terkalibrasi oleh jalur profesi (`PPI / RPL`, `IPP / IPM`, `IPU / STRI`) dengan tombol `Jeda 3D / Putar 3D`, DPR ≤ 2, pause saat `document.hidden`, dan fallback SVG.
-- **FAIP Benchmark Chart (Recharts)** terhubung ke tab & simulasi mandiri kelayakan IPP/IPM/IPU.
-- **Document Preview Modal (`<dialog>`)**, **Copy-to-Clipboard** (`aria-live="polite"`), **Struktur Directory** dengan pencarian & filter, serta **Swipeable Mobile Drawer (`<dialog>`)**.
+## Full 100% CMS Architecture
+- **Database:** `@libsql/client` + `drizzle-orm` (Cloud Turso/libSQL gratis, fallback otomatis ke SQLite lokal `data/pii-cms.db`).
+- **Storage:** `@aws-sdk/client-s3` (Cloudflare R2 / MinIO / S3-compatible open-source, fallback otomatis ke `public/uploads/`).
+- **Auth & RBAC:** `scrypt` per-user salted hashing + `timingSafeEqual` + DB-backed SHA-256 session cookie `HttpOnly`/`SameSite=Lax`. Role `SUPERADMIN` & `EDITOR`.
+- **12 Modul Konten Editable:** `site`, `navigation`, `hero`, `services`, `programs`, `about`, `news`, `benefits`, `agenda`, `partners`, `documents`, `pages_meta`.

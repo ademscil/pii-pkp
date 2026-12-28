@@ -3,58 +3,64 @@
 @tailwind utilities;
 
 :root {
-  /* MANDATORY: base declaration stays light dark so system pref works without JS */
+  /* MANDATORY: base declaration stays light dark so system preference works without JS */
   color-scheme: light dark;
   --header-height: 76px;
 
   /*
-   * Palette sourced from ui-ux-pro-max-skill (colors.csv: Construction/Architecture
-   * + Government/Public Service) & style: minimalism-and-swiss-style.
-   * Industrial Slate (#0F172A / #334155 / #64748B) + Crisp White (#FFFFFF / #F8FAFC)
-   * + Official PII Safety Orange (#C2410C text / #EA580C accent).
+   * Palette sourced from ui-ux-pro-max-skill:
+   *   colors.csv  -> "Legal Services / Civic Authority" (#1E3A8A Navy + #B45309 Trust Gold)
+   *   typography  -> "Geometric Modern" (Outfit + Work Sans + IBM Plex Mono)
+   *   style       -> Soft Architectural Elevation & Airy Editorial Surfaces
    */
 
-  /* Light Mode — Crisp Architectural Slate & Pure White */
-  --surface-canvas-light: #F8FAFC;
+  /* Light Mode — Crisp Pearl, Authority Royal Navy & Trust Gold */
+  --surface-canvas-light: #F7F9FC;
   --surface-elevated-light: #FFFFFF;
-  --surface-sunken-light: #F1F5F9;
+  --surface-sunken-light: #EDF2F8;
   --ink-primary-light: #0F172A;
   --ink-secondary-light: #334155;
   --ink-muted-light: #475569;
   --ink-inverse-light: #F8FAFC;
-  --border-hairline-light: #E2E8F0;
+  --border-hairline-light: #DCE5F0;
   --border-strong-light: #64748B;
-  --accent-copper-light: #C2410C;
-  --accent-copper-fill-light: #C2410C;
-  --accent-copper-hover-light: #9A3412;
-  --accent-copper-soft-light: #FFF7ED;
-  --accent-copper-on-fill-light: #FFFFFF;
-  --accent-steel-light: #334155;
-  --accent-steel-soft-light: #E2E8F0;
+  --accent-primary-light: #1E3A8A;
+  --accent-primary-fill-light: #1E3A8A;
+  --accent-primary-hover-light: #172554;
+  --accent-primary-soft-light: #E8EEF9;
+  --accent-primary-on-fill-light: #FFFFFF;
+  --accent-warm-light: #B45309;
+  --accent-warm-fill-light: #D97706;
+  --accent-warm-soft-light: #FEF3C7;
+  --accent-steel-light: #3B82F6;
+  --accent-steel-soft-light: #EFF6FF;
   --status-ok-light: #15803D;
-  --status-ok-soft-light: #F0FDF4;
+  --status-ok-soft-light: #ECFDF5;
   --status-warn-light: #B45309;
   --status-warn-soft-light: #FFFBEB;
   --status-err-light: #B91C1C;
   --status-err-soft-light: #FEF2F2;
 
-  /* Dark Mode — Deep Neutral Slate/Zinc (zero muddy brown) */
-  --surface-canvas-dark: #09090B;
-  --surface-elevated-dark: #111318;
-  --surface-sunken-dark: #050608;
-  --ink-primary-dark: #F8FAFC;
+  /* Dark Mode — Deep Serene Sapphire Midnight */
+  --surface-canvas-dark: #0A1120;
+  --surface-elevated-dark: #101B30;
+  --surface-sunken-dark: #060B15;
+  --ink-primary-dark: #F1F5F9;
   --ink-secondary-dark: #CBD5E1;
   --ink-muted-dark: #94A3B8;
   --ink-inverse-dark: #0F172A;
-  --border-hairline-dark: #1E293B;
-  --border-strong-dark: #475569;
-  --accent-copper-dark: #FB923C;
-  --accent-copper-fill-dark: #F97316;
-  --accent-copper-hover-dark: #FB923C;
-  --accent-copper-soft-dark: #2A160B;
-  --accent-copper-on-fill-dark: #09090B;
-  --accent-steel-dark: #64748B;
-  --accent-steel-soft-dark: #1E293B;
+  --border-hairline-dark: #1E304B;
+  --border-strong-dark: #476285;
+  --accent-primary-dark: #60A5FA;
+  --accent-primary-fill-dark: #2563EB;
+  --accent-primary-hover-dark: #3B82F6;
+  --accent-primary-soft-dark: #142544;
+  --accent-primary-on-fill-dark: #FFFFFF;
+  --accent-warm-dark: #FBBF24;
+  --accent-warm-fill-dark: #F59E0B;
+  --accent-warm-soft-dark: #2C2108;
+  --accent-steel-dark: #60A5FA;
+  --accent-steel-soft-dark: #162947;
   --status-ok-dark: #4ADE80;
   --status-ok-soft-dark: #052E16;
   --status-warn-dark: #FBBF24;
@@ -62,12 +68,12 @@
   --status-err-dark: #F87171;
   --status-err-soft-dark: #2D0A0A;
 
-  /* Fixed architectural dark stage (Hero & Strategic Dossier bands) */
-  --surface-stage: #0B1120;
-  --surface-stage-elevated: #111827;
-  --border-stage: #1E293B;
+  /* Rich Civic Royal Navy stage surface */
+  --surface-stage: #0C1F3D;
+  --surface-stage-elevated: #142B52;
+  --border-stage: #24406E;
 
-  /* Default (light) assignments as fallback for browsers without light-dark() */
+  /* Fallback assignments */
   --surface-canvas: var(--surface-canvas-light);
   --surface-elevated: var(--surface-elevated-light);
   --surface-sunken: var(--surface-sunken-light);
@@ -77,11 +83,14 @@
   --ink-inverse: var(--ink-inverse-light);
   --border-hairline: var(--border-hairline-light);
   --border-strong: var(--border-strong-light);
-  --accent-copper: var(--accent-copper-light);
-  --accent-copper-fill: var(--accent-copper-fill-light);
-  --accent-copper-hover: var(--accent-copper-hover-light);
-  --accent-copper-soft: var(--accent-copper-soft-light);
-  --accent-copper-on-fill: var(--accent-copper-on-fill-light);
+  --accent-primary: var(--accent-primary-light);
+  --accent-primary-fill: var(--accent-primary-fill-light);
+  --accent-primary-hover: var(--accent-primary-hover-light);
+  --accent-primary-soft: var(--accent-primary-soft-light);
+  --accent-primary-on-fill: var(--accent-primary-on-fill-light);
+  --accent-warm: var(--accent-warm-light);
+  --accent-warm-fill: var(--accent-warm-fill-light);
+  --accent-warm-soft: var(--accent-warm-soft-light);
   --accent-steel: var(--accent-steel-light);
   --accent-steel-soft: var(--accent-steel-soft-light);
   --status-ok: var(--status-ok-light);
@@ -91,7 +100,7 @@
   --status-err: var(--status-err-light);
   --status-err-soft: var(--status-err-soft-light);
 
-  /* Reflect <meta name="color-scheme"> override back to CSS */
+  /* Reflect <meta name="color-scheme"> back into CSS */
   &:has(> head > meta[name="color-scheme"][content="dark"]) {
     color-scheme: dark;
   }
@@ -111,11 +120,14 @@
     --ink-inverse: var(--ink-inverse-dark);
     --border-hairline: var(--border-hairline-dark);
     --border-strong: var(--border-strong-dark);
-    --accent-copper: var(--accent-copper-dark);
-    --accent-copper-fill: var(--accent-copper-fill-dark);
-    --accent-copper-hover: var(--accent-copper-hover-dark);
-    --accent-copper-soft: var(--accent-copper-soft-dark);
-    --accent-copper-on-fill: var(--accent-copper-on-fill-dark);
+    --accent-primary: var(--accent-primary-dark);
+    --accent-primary-fill: var(--accent-primary-fill-dark);
+    --accent-primary-hover: var(--accent-primary-hover-dark);
+    --accent-primary-soft: var(--accent-primary-soft-dark);
+    --accent-primary-on-fill: var(--accent-primary-on-fill-dark);
+    --accent-warm: var(--accent-warm-dark);
+    --accent-warm-fill: var(--accent-warm-fill-dark);
+    --accent-warm-soft: var(--accent-warm-soft-dark);
     --accent-steel: var(--accent-steel-dark);
     --accent-steel-soft: var(--accent-steel-soft-dark);
     --status-ok: var(--status-ok-dark);
@@ -138,11 +150,14 @@
     --ink-inverse: light-dark(var(--ink-inverse-light), var(--ink-inverse-dark));
     --border-hairline: light-dark(var(--border-hairline-light), var(--border-hairline-dark));
     --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
-    --accent-copper: light-dark(var(--accent-copper-light), var(--accent-copper-dark));
-    --accent-copper-fill: light-dark(var(--accent-copper-fill-light), var(--accent-copper-fill-dark));
-    --accent-copper-hover: light-dark(var(--accent-copper-hover-light), var(--accent-copper-hover-dark));
-    --accent-copper-soft: light-dark(var(--accent-copper-soft-light), var(--accent-copper-soft-dark));
-    --accent-copper-on-fill: light-dark(var(--accent-copper-on-fill-light), var(--accent-copper-on-fill-dark));
+    --accent-primary: light-dark(var(--accent-primary-light), var(--accent-primary-dark));
+    --accent-primary-fill: light-dark(var(--accent-primary-fill-light), var(--accent-primary-fill-dark));
+    --accent-primary-hover: light-dark(var(--accent-primary-hover-light), var(--accent-primary-hover-dark));
+    --accent-primary-soft: light-dark(var(--accent-primary-soft-light), var(--accent-primary-soft-dark));
+    --accent-primary-on-fill: light-dark(var(--accent-primary-on-fill-light), var(--accent-primary-on-fill-dark));
+    --accent-warm: light-dark(var(--accent-warm-light), var(--accent-warm-dark));
+    --accent-warm-fill: light-dark(var(--accent-warm-fill-light), var(--accent-warm-fill-dark));
+    --accent-warm-soft: light-dark(var(--accent-warm-soft-light), var(--accent-warm-soft-dark));
     --accent-steel: light-dark(var(--accent-steel-light), var(--accent-steel-dark));
     --accent-steel-soft: light-dark(var(--accent-steel-soft-light), var(--accent-steel-soft-dark));
     --status-ok: light-dark(var(--status-ok-light), var(--status-ok-dark));
@@ -154,7 +169,6 @@
   }
 }
 
-/* Windows Forced Colors Mode (High Contrast) support */
 @media (forced-colors: active) {
   :root {
     --surface-canvas: Canvas;
@@ -169,9 +183,10 @@
     --border-hairline: CanvasText;
     --border-strong: CanvasText;
     --border-stage: CanvasText;
-    --accent-copper: Highlight;
-    --accent-copper-fill: Highlight;
-    --accent-copper-on-fill: HighlightText;
+    --accent-primary: Highlight;
+    --accent-primary-fill: Highlight;
+    --accent-primary-on-fill: HighlightText;
+    --accent-warm: Highlight;
   }
 }
 
@@ -181,7 +196,7 @@
 
 html {
   scroll-behavior: smooth;
-  accent-color: var(--accent-copper);
+  accent-color: var(--accent-primary);
   scrollbar-color: var(--border-strong) var(--surface-sunken);
   scrollbar-width: thin;
 }
@@ -212,17 +227,17 @@ body {
   font-family: var(--font-body), system-ui, -apple-system, sans-serif;
   background-color: var(--surface-canvas);
   color: var(--ink-primary);
-  caret-color: var(--accent-copper);
+  caret-color: var(--accent-primary);
   overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--accent-copper-fill);
-  color: var(--accent-copper-on-fill);
+  background-color: var(--accent-primary-fill);
+  color: var(--accent-primary-on-fill);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-copper);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
@@ -247,60 +262,43 @@ body {
   }
 }
 
-/* Precision Swiss architectural grid backgrounds */
-.drafting-grid {
-  background-image:
-    linear-gradient(to right, color-mix(in oklab, var(--border-hairline) 75%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--border-hairline) 75%, transparent) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Soft luminous ambient surfaces (replaces harsh boxy grids) */
+.hero-ambient {
+  background:
+    radial-gradient(ellipse 70% 60% at 78% 42%, rgb(59 130 246 / 0.22), transparent 68%),
+    radial-gradient(ellipse 55% 48% at 15% 88%, rgb(245 158 11 / 0.14), transparent 72%),
+    linear-gradient(155deg, #09172e 0%, #0f2547 52%, #14325e 100%);
 }
 
-.stage-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
-  background-size: 56px 56px;
+.soft-dot-field {
+  background-image: radial-gradient(color-mix(in oklab, var(--border-hairline) 85%, transparent) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-/* Corner registration crosshairs inspired by CAD survey plates */
-.survey-ticks {
-  position: relative;
+.surface-frosted {
+  background-color: var(--surface-elevated);
+  background-color: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
 }
-.survey-ticks::before,
-.survey-ticks::after {
-  content: "";
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-}
-.survey-ticks::before {
-  top: -1px;
-  left: -1px;
-  border-top: 2px solid var(--accent-copper);
-  border-left: 2px solid var(--accent-copper);
-}
-.survey-ticks::after {
-  bottom: -1px;
-  right: -1px;
-  border-bottom: 2px solid var(--accent-copper);
-  border-right: 2px solid var(--accent-copper);
+
+.stage-dot-field {
+  background-image: radial-gradient(rgba(191, 219, 254, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* Fluid editorial type scale (max <= 2.5x min) */
 .text-display {
-  font-size: clamp(2.15rem, 4.4vw, 4.15rem);
-  line-height: 1.06;
-  letter-spacing: -0.032em;
+  font-size: clamp(2.15rem, 4.3vw, 3.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
 }
 
 .text-section {
-  font-size: clamp(1.65rem, 3vw, 2.75rem);
-  line-height: 1.12;
+  font-size: clamp(1.65rem, 2.9vw, 2.6rem);
+  line-height: 1.14;
   letter-spacing: -0.025em;
 }
 
-/* Theme toggle icon visibility purely in CSS based on <meta> + system pref */
+/* Theme toggle icon visibility purely in CSS */
 .theme-icon-sun,
 .theme-icon-moon {
   display: none;
@@ -328,19 +326,19 @@ body {
 dialog.folio-dialog {
   color: var(--ink-primary);
   background: var(--surface-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 20px;
   padding: 0;
   max-width: min(760px, calc(100dvw - 2rem));
   width: 100%;
   max-height: 90dvh;
   overflow: hidden;
-  box-shadow: 0 32px 64px -20px rgb(0 0 0 / 0.5);
+  box-shadow: 0 32px 72px -20px rgb(15 23 42 / 0.45);
 }
 
 dialog.folio-dialog::backdrop {
-  background: rgb(2 6 23 / 0.7);
-  backdrop-filter: blur(4px);
+  background: rgb(9 23 46 / 0.65);
+  backdrop-filter: blur(6px);
 }
 
 /* Native swipeable navigation drawer (<dialog>) per modern-web-guidance */
@@ -360,8 +358,8 @@ dialog.folio-dialog::backdrop {
 }
 
 .folio-drawer::backdrop {
-  background: #020617;
-  opacity: calc(var(--drawer-backdrop) * 0.65);
+  background: #09172e;
+  opacity: calc(var(--drawer-backdrop) * 0.62);
 }
 
 .folio-drawer-scroller {

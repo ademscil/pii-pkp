@@ -6,6 +6,7 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/data/**/*.{ts,tsx}",
+    "./src/lib/**/*.{ts,tsx}",
   ],
   theme: {
     container: {
@@ -39,12 +40,19 @@ const config: Config = {
           strong: "var(--border-strong)",
           stage: "var(--border-stage)",
         },
+        // Primary accent (Authority Royal Navy in light, luminous Sky Blue in dark)
         copper: {
-          DEFAULT: "var(--accent-copper)",
-          fill: "var(--accent-copper-fill)",
-          hover: "var(--accent-copper-hover)",
-          soft: "var(--accent-copper-soft)",
-          "on-fill": "var(--accent-copper-on-fill)",
+          DEFAULT: "var(--accent-primary)",
+          fill: "var(--accent-primary-fill)",
+          hover: "var(--accent-primary-hover)",
+          soft: "var(--accent-primary-soft)",
+          "on-fill": "var(--accent-primary-on-fill)",
+        },
+        // Secondary warm accent (Trust Gold / Amber harmonizing with engineer vest & boots)
+        ambertrust: {
+          DEFAULT: "var(--accent-warm)",
+          fill: "var(--accent-warm-fill)",
+          soft: "var(--accent-warm-soft)",
         },
         steel: {
           DEFAULT: "var(--accent-steel)",
@@ -65,12 +73,12 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {
-        plate: "4px",
-        folio: "2px",
+        folio: "12px",
+        plate: "20px",
       },
       boxShadow: {
-        plate: "0 18px 40px -28px color-mix(in oklab, var(--ink-primary) 26%, transparent)",
-        lift: "0 24px 48px -24px color-mix(in oklab, var(--ink-primary) 34%, transparent)",
+        plate: "0 12px 34px -18px rgb(15 23 42 / 0.14)",
+        lift: "0 22px 52px -22px rgb(15 23 42 / 0.24)",
       },
     },
   },
