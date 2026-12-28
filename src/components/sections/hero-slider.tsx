@@ -232,6 +232,7 @@ export function HeroSlider() {
               <dd
                 data-count-to={m.count}
                 data-count-suffix={m.suffix}
+                suppressHydrationWarning
                 className="mt-1 font-display text-3xl font-bold text-slate-50 tabular-nums sm:text-4xl"
               >
                 {m.count}
