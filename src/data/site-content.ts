@@ -1,4 +1,4 @@
-export type NavItem = {
+type NavItem = {
   label: string;
   href: string;
   children?: {
@@ -7,24 +7,7 @@ export type NavItem = {
   }[];
 };
 
-export type HeroSlide = {
-  id: string;
-  title: string;
-  summary: string[];
-  image: string;
-  link: string;
-  tag: string;
-};
-
-export type ServiceItem = {
-  title: string;
-  description: string;
-  highlights: string[];
-  ctaLabel: string;
-  href: string;
-};
-
-export type ArticleItem = {
+type ArticleItem = {
   id: string;
   title: string;
   excerpt: string;
@@ -36,15 +19,7 @@ export type ArticleItem = {
   link: string;
 };
 
-export type BenefitSlide = {
-  id: string;
-  title: string;
-  description: string;
-  image: string;
-  link: string;
-};
-
-export type AgendaItem = {
+type AgendaItem = {
   id: string;
   title: string;
   date: string;
@@ -55,7 +30,7 @@ export type AgendaItem = {
   link: string;
 };
 
-export type PartnerItem = {
+type PartnerItem = {
   name: string;
   logo: string;
   href: string;
@@ -211,109 +186,6 @@ export const navItems: NavItem[] = [
   { label: "Dokumen", href: "/#dokumen" },
 ];
 
-export const heroSlides: HeroSlide[] = [
-  {
-    id: "kelembagaan-cabang",
-    title:
-      "Persatuan Insinyur Indonesia Cabang Pangkalpinang Periode 2024–2027",
-    summary: [
-      "Wadah resmi organisasi profesi keinsinyuran bagi para insinyur dan praktisi teknik di Kota Pangkalpinang di bawah naungan Pengurus Wilayah PII Provinsi Kepulauan Bangka Belitung.",
-      "Mengemban mandat UU No. 11 Tahun 2014 untuk menegakkan standar kompetensi profesi dan menjunjung tinggi kode etik Catur Karsa dan Sapta Dharma Insinyur Indonesia.",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
-    link: "/tentang/struktur",
-    tag: "Kelembagaan Cabang",
-  },
-  {
-    id: "drainase-perkotaan",
-    title:
-      "Dukungan Teknis Masterplan Drainase & Mitigasi Banjir Kota Pangkalpinang",
-    summary: [
-      "Pengurus Cabang PII bersinergi mendukung Pemerintah Kota Pangkalpinang dalam telaah infrastruktur drainase perkotaan berkelanjutan dan integrasi metode zero run-off.",
-      "Menghadirkan sumbangsih kepakaran teknik sipil, tata ruang perkotaan, dan hidrologi untuk memperkuat ketahanan kawasan perkotaan terhadap risiko genangan air.",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=80",
-    link: "/#berita",
-    tag: "Kajian Infrastruktur",
-  },
-  {
-    id: "sertifikasi-stri",
-    title:
-      "Fasilitasi Sertifikasi Insinyur Profesional & Percepatan Registrasi STRI",
-    summary: [
-      "Mendorong praktisi keteknikan di Pangkalpinang memenuhi legalitas berpraktik keinsinyuran melalui Program Profesi Insinyur (PPI) dan penilaian Insinyur Profesional (IPP/IPM/IPU).",
-      "Memfasilitasi pemenuhan Satuan Kredit Pengembangan Keprofesian Berkelanjutan (SKPK) yang terintegrasi dengan Sistem Informasi Jasa Konstruksi (SIKI).",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=80",
-    link: "/#layanan",
-    tag: "Sertifikasi Profesi",
-  },
-];
-
-export const services: ServiceItem[] = [
-  {
-    title: "Keanggotaan PII Nasional",
-    description:
-      "Registrasi dan penerbitan kartu anggota dilakukan oleh Sekretariat Jenderal PII pusat melalui portal resmi.",
-    highlights: [
-      "Portal pendaftaran: updmember.pii.or.id",
-      "Cabang membantu pratinjau dokumen sebelum diajukan ke pusat",
-      "Kartu digital dan fisik diterbitkan langsung oleh PII pusat",
-    ],
-    ctaLabel: "Buka Portal Keanggotaan",
-    href: "https://updmember.pii.or.id/auth/register",
-  },
-  {
-    title: "Program Profesi Insinyur (PPI)",
-    description:
-      "Penjadwalan kelas, asesmen, dan yudisium PPI dikelola terpusat oleh PII dan perguruan tinggi mitra nasional.",
-    highlights: [
-      "Informasi batch nasional tersedia di pii.or.id/layanan/program-profesi-insinyur",
-      "Cabang memfasilitasi surat rekomendasi dan asesmen awal daerah",
-      "Kontak resmi: ppi@pii.or.id",
-    ],
-    ctaLabel: "Kunjungi Portal PPI",
-    href: "https://www.pii.or.id/layanan/program-profesi-insinyur",
-  },
-  {
-    title: "Sertifikasi & SKK/SKIP",
-    description:
-      "Penilaian Insinyur Profesional dan penerbitan SKK/SKIP berada di bawah Dewan Insinyur PII pusat.",
-    highlights: [
-      "Panduan lengkap tersedia di pii.or.id/layanan/sertifikasi",
-      "Cabang menyediakan klinik review sebelum sidang pusat",
-      "Informasi jadwal asesmen nasional diperbarui oleh PII pusat",
-    ],
-    ctaLabel: "Portal Sertifikasi PII",
-    href: "https://www.pii.or.id/layanan/sertifikasi",
-  },
-  {
-    title: "Advokasi & Bantuan Hukum",
-    description:
-      "Penanganan sengketa keteknikan skala nasional dikordinasikan oleh tim advokasi PII pusat.",
-    highlights: [
-      "Informasi layanan lengkap tersedia di pii.or.id/layanan/advokasi",
-      "Cabang membantu merangkum kronologi lokal untuk tim pusat",
-      "Hotline pusat siaga 24/7 bagi anggota aktif",
-    ],
-    ctaLabel: "Hubungi Tim Advokasi Pusat",
-    href: "https://www.pii.or.id/layanan/advokasi",
-  },
-];
-
-export const bannerHighlight = {
-  title: "Sinergi Keinsinyuran untuk Kemajuan Kota Pangkalpinang",
-  description:
-    "Persatuan Insinyur Indonesia (PII) Cabang Pangkalpinang mengonsolidasikan kepakaran insinyur daerah dalam mengawal pembangunan infrastruktur perkotaan berkelanjutan, mitigasi drainase, serta pembinaan kompetensi profesi insinyur berlandaskan UU No. 11 Tahun 2014.",
-  ctaLabel: "Portal Keanggotaan Resmi PII",
-  ctaHref: "https://updmember.pii.or.id/auth/register",
-  image:
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80",
-};
-
 export const news: ArticleItem[] = [
   {
     id: "news-01",
@@ -353,45 +225,6 @@ export const news: ArticleItem[] = [
     image:
       "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
     link: "https://www.instagram.com/pii_pangkalpinang/",
-  },
-];
-
-export const membershipBenefits: BenefitSlide[] = [
-  {
-    id: "benefit-01",
-    title: "Legalitas Praktik Keinsinyuran & Registrasi STRI",
-    description:
-      "Memenuhi amanat UU No. 11/2014 dan PP No. 25/2019 untuk memperoleh hak berpraktik resmi keinsinyuran melalui Surat Tanda Registrasi Insinyur (STRI).",
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80",
-    link: "https://updmember.pii.or.id/auth/register",
-  },
-  {
-    id: "benefit-02",
-    title: "Sertifikasi Kompetensi Insinyur Profesional",
-    description:
-      "Akses jenjang sertifikasi kompetensi Insinyur Profesional Pratama (IPP), Madya (IPM), hingga Utama (IPU) yang diakui secara nasional dan regional ASEAN.",
-    image:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
-    link: "https://updmember.pii.or.id/auth/register",
-  },
-  {
-    id: "benefit-03",
-    title: "Pengembangan Keprofesian Berkelanjutan (PKB/SKPK)",
-    description:
-      "Pemenuhan nilai kredit Satuan Kredit Pengembangan Keprofesian melalui lokakarya, seminar keteknikan, dan webinar terakreditasi SIKI LPJK.",
-    image:
-      "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
-    link: "https://updmember.pii.or.id/auth/register",
-  },
-  {
-    id: "benefit-04",
-    title: "Naungan Kode Etik Catur Karsa Sapta Dharma",
-    description:
-      "Perlindungan integritas profesi dan advokasi praktik keinsinyuran berlandaskan prinsip luhur etika profesi insinyur Indonesia.",
-    image:
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80",
-    link: "https://updmember.pii.or.id/auth/register",
   },
 ];
 
@@ -520,33 +353,6 @@ export const footerContent = {
     { label: "Cookies Settings", href: "#" },
   ],
 };
-
-export const documents = [
-  {
-    title: "Surat Keterangan Organisasi PII Cabang Pangkalpinang",
-    description:
-      "Dokumen resmi keterangan kepengurusan organisasi dan penetapan domain piipkp.or.id.",
-    href: "/documents/surat-keterangan-organisasi-pii-pkp.pdf",
-  },
-  {
-    title: "Undang-Undang RI No. 11 Tahun 2014 tentang Keinsinyuran",
-    description:
-      "Landasan hukum pokok praktik keinsinyuran, sertifikasi profesi, dan mandat registrasi STRI di Indonesia.",
-    href: "https://peraturan.bpk.go.id/Details/38580/uu-no-11-tahun-2014",
-  },
-  {
-    title: "Peraturan Pemerintah RI No. 25 Tahun 2019",
-    description:
-      "Peraturan pelaksanaan UU Keinsinyuran mengenai uji kompetensi, Program Profesi Insinyur, dan PKB.",
-    href: "https://peraturan.bpk.go.id/Details/107056/pp-no-25-tahun-2019",
-  },
-  {
-    title: "Panduan Sertifikasi Insinyur Profesional & Portofolio FAIP",
-    description:
-      "Informasi resmi jalur pendaftaran Insinyur Profesional dan tata cara pengisian formulir portofolio PII Pusat.",
-    href: "https://www.pii.or.id/layanan/sertifikasi",
-  },
-];
 
 
 

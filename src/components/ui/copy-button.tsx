@@ -58,7 +58,13 @@ export function CopyButton({
       type="button"
       onClick={handleCopy}
       className={`inline-flex min-h-[44px] items-center gap-2 rounded-folio border border-rule bg-surface px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-copper hover:text-copper ${className}`}
-      aria-label={copied ? `${copiedLabel}: ${value}` : label}
+      aria-label={
+        copied
+          ? `${copiedLabel}: ${value}`
+          : showValue
+            ? `${value} — ${label}`
+            : label
+      }
     >
       {copied ? (
         <Check className="h-3.5 w-3.5 shrink-0 text-status-ok" aria-hidden="true" />

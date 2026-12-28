@@ -35,7 +35,11 @@ export function FaipBenchmarkChart({
         <span className="font-mono text-xs text-ink-muted tabular-nums">{summaryLine}</span>
       </div>
 
-      <div className="h-[220px] w-full" aria-hidden="true">
+      <div
+        className="h-[220px] w-full"
+        role="region"
+        aria-label={`Grafik perbandingan skor FAIP: ${summaryLine}`}
+      >
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={benchmarks} margin={{ top: 10, right: 12, left: -10, bottom: 4 }}>
             <CartesianGrid stroke="var(--border-hairline)" strokeDasharray="3 3" vertical={false} />

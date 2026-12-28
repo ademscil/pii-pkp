@@ -196,9 +196,11 @@ export function AboutSection({ data }: AboutSectionProps) {
                   return (
                     <button
                       key={sec.heading}
+                      id={`board-tab-${idx}`}
                       role="tab"
                       type="button"
                       aria-selected={isActive}
+                      aria-controls="board-tabpanel"
                       title={sec.heading}
                       onClick={() => setActiveBoardTab(idx)}
                       className={`min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
@@ -214,7 +216,12 @@ export function AboutSection({ data }: AboutSectionProps) {
               </div>
             )}
 
-            <div className="max-h-[340px] overflow-y-auto pr-1 [scrollbar-width:thin]">
+            <div
+              id="board-tabpanel"
+              role={!boardQuery.trim() ? "tabpanel" : undefined}
+              aria-labelledby={!boardQuery.trim() ? `board-tab-${activeBoardTab}` : undefined}
+              className="max-h-[340px] overflow-y-auto pr-1 [scrollbar-width:thin]"
+            >
               {matchingRoster.length === 0 ? (
                 <p className="py-8 text-center text-sm text-ink-muted">
                   Tidak ada pengurus yang cocok dengan pencarian &ldquo;{boardQuery}&rdquo;.

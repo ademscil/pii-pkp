@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import { cmsSectionSchemas, type CmsSectionKey } from "@/lib/cms-schema";
-import { getCmsSection, saveCmsSection } from "@/lib/cms-service";
+import { CMS_CACHE_TAG, getCmsSectionFresh, saveCmsSection } from "@/lib/cms-service";
 
 export const dynamic = "force-dynamic";
 
@@ -24,7 +24,7 @@ export async function GET(
     return NextResponse.json({ error: "Modul CMS tidak ditemukan" }, { status: 404 });
   }
 
-  const data = await getCmsSection(key);
+  const data = await getCmsSectionFresh(key);
   return NextResponse.json({ key, data });
 }
 
@@ -62,6 +62,7 @@ export async function PUT(
       email: user.email,
     });
 
+    revalidateTag(CMS_CACHE_TAG);
     revalidatePath("/", "layout");
     revalidatePath("/");
     revalidatePath("/tentang/sejarah");

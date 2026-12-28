@@ -55,13 +55,15 @@ export function BannerHighlight({ data, whatsappDigits }: BannerHighlightProps) 
             return (
               <button
                 key={item.id}
+                id={`program-tab-${item.id}`}
                 role="tab"
                 type="button"
                 aria-selected={selected}
+                aria-controls={`program-panel-${item.id}`}
                 onClick={() => setActiveId(item.id)}
                 className={`inline-flex min-h-[46px] items-center gap-2 rounded-full border px-5 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
                   selected
-                    ? "border-amber-400 bg-white text-slate-900 shadow-lg"
+                    ? "border-amber-400 bg-amber-400/20 text-white shadow-lg ring-1 ring-amber-400/50"
                     : "border-blue-300/25 bg-white/[0.06] text-blue-100 hover:bg-white/[0.12]"
                 }`}
               >
@@ -72,7 +74,12 @@ export function BannerHighlight({ data, whatsappDigits }: BannerHighlightProps) 
           })}
         </div>
 
-        <div className="grid gap-10 rounded-plate border border-blue-300/20 bg-white/[0.06] p-6 backdrop-blur-md sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+        <div
+          id={`program-panel-${active.id}`}
+          role="tabpanel"
+          aria-labelledby={`program-tab-${active.id}`}
+          className="grid gap-10 rounded-plate border border-blue-300/20 bg-white/[0.06] p-6 backdrop-blur-md sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center"
+        >
           <div className="space-y-6">
             <div className="flex items-start gap-4">
               <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-400/20 text-amber-300">

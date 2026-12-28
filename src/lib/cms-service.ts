@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { eq, desc, sql } from "drizzle-orm";
 import { db, ensureSchema, isDbConfiguredForRuntime } from "@/db/client";
 import { cmsSections, mediaAssets, auditLogs, users, type UserRole } from "@/db/schema";
@@ -7,54 +9,48 @@ import { cmsSectionSchemas, type CmsDataMap, type CmsSectionKey } from "@/lib/cm
 
 const ALL_KEYS = Object.keys(cmsSectionSchemas) as CmsSectionKey[];
 
-export async function seedCmsDefaultsIfNeeded(): Promise<void> {
-  await ensureSchema();
-  const now = new Date().toISOString();
+export const CMS_CACHE_TAG = "cms-sections";
 
-  for (const key of ALL_KEYS) {
-    await db
-      .insert(cmsSections)
-      .values({
+const globalForSeed = globalThis as unknown as {
+  __piiSeedChecked?: boolean;
+};
+
+async function insertMissingDefaults(existingKeys: Set<string>): Promise<void> {
+  const missing = ALL_KEYS.filter((k) => !existingKeys.has(k));
+  if (missing.length === 0) return;
+
+  const now = new Date().toISOString();
+  await db
+    .insert(cmsSections)
+    .values(
+      missing.map((key) => ({
         key,
         data: JSON.stringify(cmsDefaults[key]),
         updatedBy: "system",
         updatedAt: now,
-      })
-      .onConflictDoNothing();
-  }
+      }))
+    )
+    .onConflictDoNothing();
 }
 
-export async function getCmsSection<K extends CmsSectionKey>(key: K): Promise<CmsDataMap[K]> {
-  if (!isDbConfiguredForRuntime()) return cmsDefaults[key];
-  try {
-    await seedCmsDefaultsIfNeeded();
-    const rows = await db
-      .select({ data: cmsSections.data })
-      .from(cmsSections)
-      .where(eq(cmsSections.key, key))
-      .limit(1);
-
-    if (!rows[0]) return cmsDefaults[key];
-    const parsed = JSON.parse(rows[0].data);
-    const validated = cmsSectionSchemas[key].safeParse(parsed);
-    if (validated.success) {
-      return validated.data as CmsDataMap[K];
-    }
-    return cmsDefaults[key];
-  } catch {
-    // Graceful fallback if DB is temporarily unreachable during static build
-    return cmsDefaults[key];
-  }
+export async function seedCmsDefaultsIfNeeded(): Promise<void> {
+  if (!isDbConfiguredForRuntime()) return;
+  await ensureSchema();
+  const rows = await db.select({ key: cmsSections.key }).from(cmsSections);
+  await insertMissingDefaults(new Set(rows.map((r) => r.key)));
+  globalForSeed.__piiSeedChecked = true;
 }
 
-export async function getAllCmsSections(): Promise<CmsDataMap> {
+async function fetchAllCmsSectionsFromDb(): Promise<CmsDataMap> {
   if (!isDbConfiguredForRuntime()) return cmsDefaults;
   try {
-    await seedCmsDefaultsIfNeeded();
+    await ensureSchema();
     const rows = await db.select().from(cmsSections);
     const map = { ...cmsDefaults };
+    const existingKeys = new Set<string>();
 
     for (const row of rows) {
+      existingKeys.add(row.key);
       const key = row.key as CmsSectionKey;
       if (!(key in cmsSectionSchemas)) continue;
       try {
@@ -68,9 +64,53 @@ export async function getAllCmsSections(): Promise<CmsDataMap> {
       }
     }
 
+    if (!globalForSeed.__piiSeedChecked && existingKeys.size < ALL_KEYS.length) {
+      await insertMissingDefaults(existingKeys);
+    }
+    globalForSeed.__piiSeedChecked = true;
+
     return map;
   } catch {
     return cmsDefaults;
+  }
+}
+
+const getCachedAllCmsSections = unstable_cache(
+  fetchAllCmsSectionsFromDb,
+  ["cms-all-sections-v1"],
+  { revalidate: 300, tags: [CMS_CACHE_TAG] }
+);
+
+/**
+ * Deduplicates reads within a single SSR request AND caches across requests via
+ * Next.js Data Cache (invalidated immediately on CMS save via revalidateTag).
+ */
+export const getAllCmsSections = cache(async (): Promise<CmsDataMap> => {
+  if (!isDbConfiguredForRuntime()) return cmsDefaults;
+  return getCachedAllCmsSections();
+});
+
+export async function getCmsSection<K extends CmsSectionKey>(key: K): Promise<CmsDataMap[K]> {
+  const all = await getAllCmsSections();
+  return all[key];
+}
+
+export async function getCmsSectionFresh<K extends CmsSectionKey>(key: K): Promise<CmsDataMap[K]> {
+  if (!isDbConfiguredForRuntime()) return cmsDefaults[key];
+  try {
+    await ensureSchema();
+    const rows = await db
+      .select({ data: cmsSections.data })
+      .from(cmsSections)
+      .where(eq(cmsSections.key, key))
+      .limit(1);
+
+    if (!rows[0]) return cmsDefaults[key];
+    const parsed = JSON.parse(rows[0].data);
+    const validated = cmsSectionSchemas[key].safeParse(parsed);
+    return validated.success ? (validated.data as CmsDataMap[K]) : cmsDefaults[key];
+  } catch {
+    return cmsDefaults[key];
   }
 }
 
@@ -160,7 +200,7 @@ export async function getDashboardStats(role: UserRole) {
     { label: "Dokumen", count: all.documents.items.length },
     { label: "Mitra", count: all.partners.items.length },
     { label: "Pengurus", count: boardMembersCount },
-    { label: "Sertifikasi", count: all.services.tracks.length },
+    { label: "Jalur", count: all.services.tracks.length },
     { label: "Program", count: all.programs.items.length },
     { label: "Media", count: Number(mediaCount ?? 0) },
   ];

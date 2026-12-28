@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -8,6 +9,11 @@ import { getCmsSection } from "@/lib/cms-service";
 import { LoginForm } from "@/components/admin/login-form";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Login CMS Admin",
+  description: "Masuk ke workspace CMS PII Cabang Kota Pangkalpinang.",
+};
 
 export default async function LoginPage() {
   const site = await getCmsSection("site");

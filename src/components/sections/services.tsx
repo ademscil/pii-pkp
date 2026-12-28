@@ -87,6 +87,7 @@ export function ServicesSection({ data, whatsappDigits }: ServicesSectionProps) 
                 role="tab"
                 type="button"
                 aria-selected={isActive}
+                aria-controls={`panel-${track.id}`}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveTab(track.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
@@ -103,7 +104,13 @@ export function ServicesSection({ data, whatsappDigits }: ServicesSectionProps) 
           })}
         </div>
 
-        <div role="tabpanel" aria-labelledby={`tab-${activeTrack.id}`} tabIndex={0} className="outline-none">
+        <div
+          id={`panel-${activeTrack.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${activeTrack.id}`}
+          tabIndex={0}
+          className="outline-none"
+        >
           <div className="grid gap-8 lg:grid-cols-[1.32fr_1fr]">
             <div className="rounded-plate border border-rule bg-surface p-7 shadow-plate sm:p-9 space-y-8">
               <div className="space-y-4">
@@ -172,6 +179,8 @@ export function ServicesSection({ data, whatsappDigits }: ServicesSectionProps) 
                           }`}
                         >
                           <input
+                            id={`criteria-${activeTrack.id}-${idx}`}
+                            name={`criteria-${activeTrack.id}-${idx}`}
                             type="checkbox"
                             checked={checked}
                             onChange={() => handleToggleCheck(idx)}

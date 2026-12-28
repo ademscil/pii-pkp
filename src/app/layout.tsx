@@ -44,6 +44,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: site.seoDescription,
     keywords: site.seoKeywords,
+    alternates: {
+      canonical: "./",
+    },
     openGraph: {
       type: "website",
       locale: "id_ID",
@@ -66,12 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [site.ogImageUrl],
     },
     icons: {
-      icon: [
-        { url: "/favicon.ico" },
-        { url: site.logoUrl, type: "image/png", sizes: "196x196" },
-      ],
+      icon: [{ url: site.logoUrl, type: "image/png", sizes: "196x196" }],
       apple: site.logoUrl,
-      shortcut: "/favicon.ico",
     },
   };
 }

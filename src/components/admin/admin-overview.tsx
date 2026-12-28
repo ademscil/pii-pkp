@@ -130,7 +130,11 @@ export function AdminOverview({
             <h2 className="font-display text-lg font-bold text-ink">Inventaris Konten Portal</h2>
             <span className="font-mono text-xs text-ink-muted">Live DB</span>
           </div>
-          <div className="h-[260px] w-full" aria-hidden="true">
+          <div
+            className="h-[260px] w-full"
+            role="region"
+            aria-label="Grafik inventaris konten portal CMS"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.inventory} margin={{ top: 8, right: 8, left: -16, bottom: 4 }}>
                 <CartesianGrid stroke="var(--border-hairline)" strokeDasharray="3 3" vertical={false} />

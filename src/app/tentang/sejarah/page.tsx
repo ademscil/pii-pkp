@@ -24,22 +24,22 @@ export default async function SejarahPage() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative border-b border-rule-stage bg-folio-dark py-16 text-slate-50 sm:py-20">
-        <div className="pointer-events-none absolute inset-0 stage-grid opacity-70" aria-hidden="true" />
+      <section className="relative overflow-hidden hero-ambient py-16 text-white sm:py-20">
+        <div className="pointer-events-none absolute inset-0 stage-dot-field opacity-65" aria-hidden="true" />
         <div className="relative container space-y-6">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold text-[#FB923C] hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold text-amber-300 hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{meta.backToHomeLabel}</span>
           </Link>
 
-          <h1 className="text-display font-display font-bold text-slate-50 max-w-4xl">
+          <h1 className="text-display font-display font-bold text-white max-w-4xl">
             {meta.sejarahHeroTitle}
           </h1>
 
-          <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
             {about.historyLead}
           </p>
         </div>
@@ -53,7 +53,7 @@ export default async function SejarahPage() {
         </div>
       </section>
 
-      <section className="bg-canvas drafting-grid py-16 sm:py-20">
+      <section className="bg-canvas soft-dot-field py-16 sm:py-20">
         <div className="container space-y-10">
           <div className="border-b border-rule pb-6 space-y-2">
             <h2 className="text-section font-display font-bold text-ink">

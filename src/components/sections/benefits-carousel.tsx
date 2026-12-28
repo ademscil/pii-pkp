@@ -46,9 +46,11 @@ export function BenefitsCarousel({ data }: BenefitsCarouselProps) {
             return (
               <button
                 key={item.id}
+                id={`benefit-tab-${item.id}`}
                 role="tab"
                 type="button"
                 aria-selected={selected}
+                aria-controls={`benefit-panel-${item.id}`}
                 onClick={() => setActiveTab(item.id)}
                 className={`flex min-h-[76px] items-center gap-3.5 rounded-plate border p-5 text-left transition-all ${
                   selected
@@ -84,7 +86,12 @@ export function BenefitsCarousel({ data }: BenefitsCarouselProps) {
           })}
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.25fr_1fr]">
+        <div
+          id={`benefit-panel-${active.id}`}
+          role="tabpanel"
+          aria-labelledby={`benefit-tab-${active.id}`}
+          className="grid gap-8 lg:grid-cols-[1.25fr_1fr]"
+        >
           <div className="rounded-plate border border-rule bg-surface p-7 shadow-plate sm:p-9 space-y-6">
             <div className="flex items-start gap-4">
               <span className="mt-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-copper-soft text-copper">

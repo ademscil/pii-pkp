@@ -12,9 +12,9 @@ const ALLOWED_MIME_TO_EXT: Record<string, string> = {
   "application/pdf": "pdf",
 };
 
-export const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB
 
-export function isS3Configured(): boolean {
+function isS3Configured(): boolean {
   return Boolean(
     process.env.S3_BUCKET?.trim() &&
       process.env.S3_ACCESS_KEY_ID?.trim() &&
@@ -47,7 +47,7 @@ export interface StoredFileResult {
   storageDriver: "s3" | "local";
 }
 
-export function validateUploadMeta(mimeType: string, sizeBytes: number): {
+function validateUploadMeta(mimeType: string, sizeBytes: number): {
   ext: string;
 } {
   const ext = ALLOWED_MIME_TO_EXT[mimeType];

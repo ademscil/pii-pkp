@@ -1,11 +1,16 @@
 import crypto from "node:crypto";
+import { cache } from "react";
 import { cookies } from "next/headers";
 import { eq, lt } from "drizzle-orm";
 import { db, ensureSchema, isDbConfiguredForRuntime } from "@/db/client";
 import { users, sessions, type UserRole } from "@/db/schema";
 
-export const SESSION_COOKIE_NAME = "pii_cms_session";
+const SESSION_COOKIE_NAME = "pii_cms_session";
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+
+const globalForAuth = globalThis as unknown as {
+  __piiAdminExists?: boolean;
+};
 
 export interface AuthUser {
   id: string;
@@ -38,19 +43,20 @@ function hashToken(token: string): string {
 
 export async function ensureInitialAdmin(): Promise<void> {
   if (!isDbConfiguredForRuntime()) return;
+  if (globalForAuth.__piiAdminExists) return;
+
   await ensureSchema();
   const existing = await db.select({ id: users.id }).from(users).limit(1);
-  if (existing.length > 0) return;
+  if (existing.length > 0) {
+    globalForAuth.__piiAdminExists = true;
+    return;
+  }
 
   const email = (process.env.CMS_ADMIN_EMAIL?.trim() || "admin@piipkp.or.id").toLowerCase();
   const name = process.env.CMS_ADMIN_NAME?.trim() || "Superadmin PII Pangkalpinang";
   const envPass = process.env.CMS_ADMIN_PASSWORD?.trim();
 
   if (!envPass) {
-    if (process.env.NODE_ENV === "production") {
-      // Never seed an insecure default password in production
-      return;
-    }
     return;
   }
 
@@ -68,6 +74,7 @@ export async function ensureInitialAdmin(): Promise<void> {
       updatedAt: now,
     })
     .onConflictDoNothing();
+  globalForAuth.__piiAdminExists = true;
 }
 
 export async function createSession(userId: string): Promise<{ token: string; expiresAt: Date }> {
@@ -110,16 +117,17 @@ export async function clearSessionCookie(): Promise<void> {
   cookieStore.delete(SESSION_COOKIE_NAME);
 }
 
-export async function getCurrentUser(): Promise<AuthUser | null> {
+export const getCurrentUser = cache(async (): Promise<AuthUser | null> => {
   if (!isDbConfiguredForRuntime()) return null;
-  try {
-    await ensureInitialAdmin();
-  } catch {
-    return null;
-  }
   const cookieStore = cookies();
   const token = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (!token) return null;
+
+  try {
+    await ensureSchema();
+  } catch {
+    return null;
+  }
 
   const tokenHash = hashToken(token);
   const rows = await db
@@ -152,4 +160,4 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
     role: row.role,
     isActive: row.isActive,
   };
-}
+});

@@ -327,7 +327,7 @@ export function Header({ site, navigation }: HeaderProps) {
         aria-label="Menu navigasi seluler"
       >
         <div ref={scrollerRef} className="folio-drawer-scroller">
-          <nav ref={sheetRef} className="folio-drawer-sheet">
+          <nav ref={sheetRef} aria-label="Navigasi seluler" className="folio-drawer-sheet">
             <div className="flex items-center justify-between border-b border-rule px-5 py-4">
               <div className="flex items-center gap-2.5">
                 <Image

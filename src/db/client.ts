@@ -4,7 +4,7 @@ import { createClient, type Client } from "@libsql/client";
 import { drizzle, type LibSQLDatabase } from "drizzle-orm/libsql";
 import * as schema from "@/db/schema";
 
-export class DatabaseNotConfiguredError extends Error {
+class DatabaseNotConfiguredError extends Error {
   constructor(
     message = "Database cloud belum dikonfigurasi. Atur TURSO_DATABASE_URL dan TURSO_AUTH_TOKEN pada environment variables hosting."
   ) {
@@ -19,7 +19,7 @@ const globalForDb = globalThis as unknown as {
   __piiSchemaReady?: Promise<void>;
 };
 
-export function isCloudDbConfigured(): boolean {
+function isCloudDbConfigured(): boolean {
   return Boolean(process.env.TURSO_DATABASE_URL?.trim());
 }
 
@@ -71,7 +71,7 @@ function getLibsqlClient(): Client {
   return globalForDb.__piiLibsql;
 }
 
-export function getDb(): LibSQLDatabase<typeof schema> {
+function getDb(): LibSQLDatabase<typeof schema> {
   if (!globalForDb.__piiDrizzle) {
     globalForDb.__piiDrizzle = drizzle(getLibsqlClient(), { schema });
   }

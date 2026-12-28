@@ -22,27 +22,27 @@ export default async function StrukturPage() {
 
   return (
     <div className="flex flex-col">
-      <section className="relative border-b border-rule-stage bg-folio-dark py-16 text-slate-50 sm:py-20">
-        <div className="pointer-events-none absolute inset-0 stage-grid opacity-70" aria-hidden="true" />
+      <section className="relative overflow-hidden hero-ambient py-16 text-white sm:py-20">
+        <div className="pointer-events-none absolute inset-0 stage-dot-field opacity-65" aria-hidden="true" />
         <div className="relative container space-y-6">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold text-[#FB923C] hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs font-semibold text-amber-300 hover:underline"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{meta.backToHomeLabel}</span>
           </Link>
 
-          <h1 className="text-display font-display font-bold text-slate-50 max-w-4xl">
+          <h1 className="text-display font-display font-bold text-white max-w-4xl">
             {about.boardTitle}
           </h1>
 
-          <p className="max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="max-w-3xl text-base leading-relaxed text-blue-100/90 sm:text-lg">
             {about.boardPeriodNote}
           </p>
 
-          <div className="inline-flex items-center gap-2 border border-slate-700 bg-slate-800/50 px-3.5 py-2 font-mono text-xs text-slate-200">
-            <ShieldCheck className="h-4 w-4 text-[#4ADE80] shrink-0" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-white/[0.08] px-4 py-2 font-mono text-xs text-blue-50 backdrop-blur-sm">
+            <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true" />
             <span>{about.boardSkBadge}</span>
           </div>
         </div>

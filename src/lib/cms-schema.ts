@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const safeUrlSchema = z
+const safeUrlSchema = z
   .string()
   .trim()
   .min(1, "Tautan wajib diisi")
@@ -34,7 +34,7 @@ const optionalSafeUrlSchema = z
     );
   }, "Format tautan tidak valid");
 
-export const siteSectionSchema = z.object({
+const siteSectionSchema = z.object({
   brandName: z.string().min(1).max(120),
   brandFullName: z.string().min(1).max(160),
   branchSubtitle: z.string().min(1).max(120),
@@ -60,23 +60,23 @@ export const siteSectionSchema = z.object({
   skipToContentLabel: z.string().min(1).max(80),
 });
 
-export const navChildSchema = z.object({
+const navChildSchema = z.object({
   label: z.string().min(1).max(80),
   href: safeUrlSchema,
 });
 
-export const navItemSchema = z.object({
+const navItemSchema = z.object({
   label: z.string().min(1).max(60),
   href: safeUrlSchema,
   children: z.array(navChildSchema).optional(),
 });
 
-export const socialItemSchema = z.object({
+const socialItemSchema = z.object({
   name: z.enum(["Facebook", "Instagram", "X", "LinkedIn", "YouTube"]),
   href: safeUrlSchema,
 });
 
-export const navigationSectionSchema = z.object({
+const navigationSectionSchema = z.object({
   items: z.array(navItemSchema).min(1).max(10),
   headerCtaLabel: z.string().min(1).max(60),
   headerCtaHref: safeUrlSchema,
@@ -90,7 +90,7 @@ export const navigationSectionSchema = z.object({
   hashtags: z.array(z.string().min(1).max(50)).max(10),
 });
 
-export const heroPathwaySchema = z.object({
+const heroPathwaySchema = z.object({
   id: z.enum(["graduate", "practitioner", "consultant"]),
   shortLabel: z.string().min(1).max(40),
   role: z.string().min(1).max(60),
@@ -104,13 +104,13 @@ export const heroPathwaySchema = z.object({
   datumLabel: z.string().min(1).max(40),
 });
 
-export const heroMetricSchema = z.object({
+const heroMetricSchema = z.object({
   count: z.number().finite().min(0).max(1000000),
   suffix: z.string().max(12),
   label: z.string().min(1).max(80),
 });
 
-export const heroSectionSchema = z.object({
+const heroSectionSchema = z.object({
   orgLabel: z.string().min(1).max(100),
   branchLabel: z.string().min(1).max(100),
   headline: z.string().min(1).max(160),
@@ -126,7 +126,7 @@ export const heroSectionSchema = z.object({
   metrics: z.array(heroMetricSchema).min(1).max(6),
 });
 
-export const certificationTrackSchema = z.object({
+const certificationTrackSchema = z.object({
   id: z.string().min(1).max(40),
   code: z.string().min(1).max(12),
   tabLabel: z.string().min(1).max(40),
@@ -143,7 +143,7 @@ export const certificationTrackSchema = z.object({
   ctaUrl: safeUrlSchema,
 });
 
-export const faipBenchmarkSchema = z.object({
+const faipBenchmarkSchema = z.object({
   jenjang: z.string().min(1).max(12),
   label: z.string().min(1).max(40),
   skorFaip: z.number().finite().min(0).max(20000),
@@ -151,12 +151,12 @@ export const faipBenchmarkSchema = z.object({
   skpk: z.number().finite().min(0).max(2000),
 });
 
-export const supportPillarSchema = z.object({
+const supportPillarSchema = z.object({
   title: z.string().min(1).max(80),
   body: z.string().min(1).max(320),
 });
 
-export const servicesSectionSchema = z.object({
+const servicesSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   description: z.string().min(1).max(400),
@@ -171,7 +171,7 @@ export const servicesSectionSchema = z.object({
   supportPillars: z.array(supportPillarSchema).min(1).max(6),
 });
 
-export const programItemSchema = z.object({
+const programItemSchema = z.object({
   id: z.string().min(1).max(60),
   category: z.string().min(1).max(60),
   title: z.string().min(1).max(140),
@@ -187,7 +187,7 @@ export const programItemSchema = z.object({
   iconKey: z.enum(["droplets", "cpu", "lightbulb", "anchor"]),
 });
 
-export const programsSectionSchema = z.object({
+const programsSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   description: z.string().min(1).max(400),
@@ -195,30 +195,30 @@ export const programsSectionSchema = z.object({
   items: z.array(programItemSchema).min(1).max(8),
 });
 
-export const aboutEpochSchema = z.object({
+const aboutEpochSchema = z.object({
   period: z.string().min(1).max(40),
   title: z.string().min(1).max(120),
   description: z.string().min(1).max(400),
   milestones: z.array(z.string().min(1)).max(6),
 });
 
-export const timelineItemSchema = z.object({
+const timelineItemSchema = z.object({
   period: z.string().min(1).max(40),
   title: z.string().min(1).max(120),
   description: z.string().min(1).max(400),
 });
 
-export const boardPersonSchema = z.object({
+const boardPersonSchema = z.object({
   role: z.string().max(80),
   name: z.string().min(1).max(120),
 });
 
-export const boardSectionSchema = z.object({
+const boardSectionSchema = z.object({
   heading: z.string().min(1).max(160),
   people: z.array(boardPersonSchema).min(1).max(30),
 });
 
-export const aboutSectionSchema = z.object({
+const aboutSectionSchema = z.object({
   homeHeading: z.string().min(1).max(120),
   historyTitle: z.string().min(1).max(140),
   historyLead: z.string().min(1).max(400),
@@ -242,7 +242,7 @@ export const aboutSectionSchema = z.object({
   boardSections: z.array(boardSectionSchema).min(1).max(20),
 });
 
-export const newsArticleSchema = z.object({
+const newsArticleSchema = z.object({
   id: z.string().min(1).max(60),
   title: z.string().min(1).max(200),
   excerpt: z.string().min(1).max(600),
@@ -253,7 +253,7 @@ export const newsArticleSchema = z.object({
   link: safeUrlSchema,
 });
 
-export const newsSectionSchema = z.object({
+const newsSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   readMoreLabel: z.string().min(1).max(80),
@@ -262,7 +262,7 @@ export const newsSectionSchema = z.object({
   items: z.array(newsArticleSchema).min(1).max(40),
 });
 
-export const benefitPillarSchema = z.object({
+const benefitPillarSchema = z.object({
   id: z.string().min(1).max(40),
   badge: z.string().min(1).max(40),
   title: z.string().min(1).max(80),
@@ -272,7 +272,7 @@ export const benefitPillarSchema = z.object({
   iconKey: z.enum(["shield", "award", "briefcase", "trending"]),
 });
 
-export const benefitsSectionSchema = z.object({
+const benefitsSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   description: z.string().min(1).max(400),
@@ -287,7 +287,7 @@ export const benefitsSectionSchema = z.object({
   pillars: z.array(benefitPillarSchema).min(1).max(6),
 });
 
-export const agendaItemSchema = z.object({
+const agendaItemSchema = z.object({
   id: z.string().min(1).max(60),
   title: z.string().min(1).max(240),
   date: z.string().min(1).max(100),
@@ -299,7 +299,7 @@ export const agendaItemSchema = z.object({
   accreditationLabel: z.string().min(1).max(60).default("SKPK Terakreditasi"),
 });
 
-export const agendaSectionSchema = z.object({
+const agendaSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   ctaLabel: z.string().min(1).max(60),
@@ -307,7 +307,7 @@ export const agendaSectionSchema = z.object({
   items: z.array(agendaItemSchema).min(1).max(40),
 });
 
-export const partnerItemSchema = z.object({
+const partnerItemSchema = z.object({
   name: z.string().min(1).max(100),
   logo: safeUrlSchema,
   href: optionalSafeUrlSchema.transform((v) => v || "#"),
@@ -317,14 +317,14 @@ export const partnerItemSchema = z.object({
   height: z.number().int().min(16).max(2000).default(120),
 });
 
-export const partnersSectionSchema = z.object({
+const partnersSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   categories: z.array(z.string().min(1)).min(1).max(10),
   items: z.array(partnerItemSchema).min(1).max(50),
 });
 
-export const documentItemSchema = z.object({
+const documentItemSchema = z.object({
   id: z.string().min(1).max(60),
   title: z.string().min(1).max(200),
   category: z.string().min(1).max(60),
@@ -335,7 +335,7 @@ export const documentItemSchema = z.object({
   isOfficialVerified: z.boolean(),
 });
 
-export const documentsSectionSchema = z.object({
+const documentsSectionSchema = z.object({
   heading: z.string().min(1).max(120),
   subheading: z.string().min(1).max(200),
   description: z.string().min(1).max(400),
@@ -344,7 +344,7 @@ export const documentsSectionSchema = z.object({
   items: z.array(documentItemSchema).min(1).max(50),
 });
 
-export const pagesMetaSectionSchema = z.object({
+const pagesMetaSectionSchema = z.object({
   sejarahHeroTitle: z.string().min(1).max(140),
   visiMisiHeroTitle: z.string().min(1).max(140),
   visiMisiHeroSubtitle: z.string().min(1).max(260),

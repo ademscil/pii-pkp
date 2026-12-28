@@ -8,9 +8,9 @@ export default async function NotFound() {
   const meta = await getCmsSection("pages_meta");
 
   return (
-    <section className="flex flex-1 items-center justify-center bg-canvas drafting-grid py-24">
-      <div className="container max-w-xl text-center space-y-6 border border-rule-strong bg-surface p-10 survey-ticks">
-        <div className="inline-flex h-14 w-14 items-center justify-center border border-copper text-copper mx-auto">
+    <section className="flex flex-1 items-center justify-center bg-canvas soft-dot-field py-24">
+      <div className="container max-w-xl text-center space-y-6 rounded-plate border border-rule bg-surface p-10 shadow-plate">
+        <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-copper-soft text-copper mx-auto">
           <Compass className="h-7 w-7" aria-hidden="true" />
         </div>
         <p className="font-mono text-sm font-semibold text-copper tabular-nums">

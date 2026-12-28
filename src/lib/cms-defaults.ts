@@ -126,7 +126,7 @@ export const cmsDefaults: CmsDataMap = {
     secondaryCtaLabel: "Simulasi FAIP",
     secondaryCtaHref: "/#layanan",
     pathwayLabel: "Pilih Jalur Profesi",
-    characterImageUrl: "/images/engineer-pangkalpinang.png",
+    characterImageUrl: "/images/engineer-pangkalpinang.webp",
     characterAlt:
       "Karakter 3D Insinyur Sipil PII Cabang Pangkalpinang memegang blueprint jembatan rangka",
     pathways: [

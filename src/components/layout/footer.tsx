@@ -31,7 +31,7 @@ export function Footer({ site, navigation }: FooterProps) {
   return (
     <footer
       id="kontak"
-      aria-labelledby="footer-heading"
+      aria-label="Informasi kontak dan tautan resmi"
       className="border-t border-rule-strong bg-sunken text-ink"
     >
       <div className="container py-14 sm:py-16">
@@ -40,7 +40,6 @@ export function Footer({ site, navigation }: FooterProps) {
             <Link
               href="/#beranda"
               className="inline-flex items-center gap-3.5"
-              aria-label={`${site.brandFullName} ${site.branchPeriodLabel} - Kembali ke beranda`}
             >
               <Image
                 src={site.logoUrl}
@@ -53,7 +52,7 @@ export function Footer({ site, navigation }: FooterProps) {
               <div>
                 <span className="block font-display text-lg font-bold text-ink">
                   {site.brandFullName}
-                </span>
+                </span>{" "}
                 <span className="block font-mono text-xs uppercase tracking-[0.14em] text-copper">
                   {site.branchPeriodLabel}
                 </span>
@@ -67,9 +66,9 @@ export function Footer({ site, navigation }: FooterProps) {
             <div className="flex items-start gap-2.5 border-t border-rule pt-4">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-copper" aria-hidden="true" />
               <div className="space-y-1">
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
+                <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted">
                   {site.addressLabel}
-                </h3>
+                </h2>
                 <p className="text-sm text-ink">{site.address}</p>
                 <p className="font-mono text-xs text-ink-muted tabular-nums">
                   {site.coordinates}
@@ -100,9 +99,9 @@ export function Footer({ site, navigation }: FooterProps) {
 
           <div className="grid grid-cols-2 gap-8">
             <div className="space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted border-b border-rule pb-2">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted border-b border-rule pb-2">
                 {navigation.sitemapHeading}
-              </h3>
+              </h2>
               <ul className="space-y-1 text-sm">
                 {navigation.sitemapLinks.map((link) => (
                   <li key={`${link.label}-${link.href}`}>
@@ -118,9 +117,9 @@ export function Footer({ site, navigation }: FooterProps) {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted border-b border-rule pb-2">
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-ink-muted border-b border-rule pb-2">
                 {navigation.portalHeading}
-              </h3>
+              </h2>
               <ul className="space-y-1 text-sm">
                 {navigation.portalLinks.map((ext) => (
                   <li key={`${ext.label}-${ext.href}`}>
